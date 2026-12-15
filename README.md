@@ -10,7 +10,7 @@ For two-region systems and diagonalizable $n\times n$ networks, the manuscript g
 
 ## Interactive demonstration
 
-[Launch the interactive white-noise brain-connectivity demo](https://yaohuiding1.github.io/corr_causation_map_decomposition/Brain-Connectivity-Demo-White-Noise.html)
+[Launch the interactive colored-noise brain-connectivity demo](https://yaohuiding1.github.io/corr_causation_map_decomposition/Brain-Connectivity-Demo-Colored-Noise.html)
 
 $$
 \operatorname{vec}(\boldsymbol\Sigma)
