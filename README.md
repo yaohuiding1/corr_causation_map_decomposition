@@ -8,6 +8,10 @@ Resting-state functional connectivity (RSFC) describes symmetric zero-lag covari
 
 For two-region systems and diagonalizable $n\times n$ networks, the manuscript gives closed-form covariance formulae that allow asymmetric $\mathbf A$ and spatially correlated neuronal noise. It shows that steady-state covariance is the unique solution of a Lyapunov equation with connectivity-dependent forcing. At the white-noise limit $\beta=0$, this becomes the standard continuous-time Lyapunov equation. Vectorizing the solution exposes a three-factor forward map,
 
+## Interactive demonstration
+
+[Launch the interactive white-noise brain-connectivity demo](https://yaohuiding1.github.io/corr_causation_map_decomposition/Brain-Connectivity-Demo-White-Noise.html)
+
 $$
 \operatorname{vec}(\boldsymbol\Sigma)
 =\mathcal P_{\mathbf A}\,\mathcal T_{\beta,\mathbf A}\,\mathbf v_w,
