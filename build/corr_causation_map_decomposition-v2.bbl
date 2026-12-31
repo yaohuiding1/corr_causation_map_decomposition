@@ -1,0 +1,1145 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{apa/apasortcite//global/global/global}
+    \entry{Abraham2014Nilearn}{article}{}{}
+      \name{author}{9}{}{%
+        {{un=0,uniquepart=base,hash=316f376c24c97c6ec49cd2e8ac8c8cd5}{%
+           family={Abraham},
+           familyi={A\bibinitperiod},
+           given={Alexandre},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=bab4e5caee2d67831e464ce575022b37}{%
+           family={Pedregosa},
+           familyi={P\bibinitperiod},
+           given={Fabian},
+           giveni={F\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=734f71a3322ced31caaa7b4d91d9f4f2}{%
+           family={Eickenberg},
+           familyi={E\bibinitperiod},
+           given={Michael},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=316e8efde95cbbe662a53fa3bf5165e4}{%
+           family={Gervais},
+           familyi={G\bibinitperiod},
+           given={Philippe},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=8a6c9c0890b96766b8cc7c152d7b86a8}{%
+           family={Mueller},
+           familyi={M\bibinitperiod},
+           given={Andreas},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=cbd0b159e6f95f4c491cdd8647937fed}{%
+           family={Kossaifi},
+           familyi={K\bibinitperiod},
+           given={Jean},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=12ebe424e1c87de156c57e8fa7683f46}{%
+           family={Gramfort},
+           familyi={G\bibinitperiod},
+           given={Alexandre},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=0f3fc06fb9fcbb01b9cc0985eaf0a71c}{%
+           family={Thirion},
+           familyi={T\bibinitperiod},
+           given={Bertrand},
+           giveni={B\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=cfa3239dded54488f9a82a5718d5b927}{%
+           family={Varoquaux},
+           familyi={V\bibinitperiod},
+           given={Gaël},
+           giveni={G\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Frontiers Media SA}%
+      }
+      \strng{namehash}{d0e3fdba531e349d5cb972de02e2424a}
+      \strng{fullhash}{ed7215826f9bb34dc5b81cf803b3711d}
+      \strng{fullhashraw}{ed7215826f9bb34dc5b81cf803b3711d}
+      \strng{bibnamehash}{ed7215826f9bb34dc5b81cf803b3711d}
+      \strng{authorbibnamehash}{ed7215826f9bb34dc5b81cf803b3711d}
+      \strng{authornamehash}{d0e3fdba531e349d5cb972de02e2424a}
+      \strng{authorfullhash}{ed7215826f9bb34dc5b81cf803b3711d}
+      \strng{authorfullhashraw}{ed7215826f9bb34dc5b81cf803b3711d}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Frontiers in neuroinformatics}
+      \field{title}{Machine learning for neuroimaging with scikit-learn}
+      \field{volume}{8}
+      \field{year}{2014}
+      \field{pages}{14}
+      \range{pages}{1}
+    \endentry
+    \entry{Drysdale2017RestingStateBiotypes}{article}{}{}
+      \true{moreauthor}
+      \true{morelabelname}
+      \name{author}{10}{}{%
+        {{un=0,uniquepart=base,hash=01a20a7b9ada1de4149528eefc694110}{%
+           family={Drysdale},
+           familyi={D\bibinitperiod},
+           given={Andrew\bibnamedelima T},
+           giveni={A\bibinitperiod\bibinitdelim T\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=f9e7ea443d187e898c2d1889df3a2087}{%
+           family={Grosenick},
+           familyi={G\bibinitperiod},
+           given={Logan},
+           giveni={L\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=c4e71209ab2459a01d97b4cc2c7fa951}{%
+           family={Downar},
+           familyi={D\bibinitperiod},
+           given={Jonathan},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=1cbf0e07de507031f832a445e4e12ce8}{%
+           family={Dunlop},
+           familyi={D\bibinitperiod},
+           given={Katharine},
+           giveni={K\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=780b739576c55bb1ef86ae831e0b71e1}{%
+           family={Mansouri},
+           familyi={M\bibinitperiod},
+           given={Farrokh},
+           giveni={F\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=49aeed6a7e0468de97a0826a89ae6638}{%
+           family={Meng},
+           familyi={M\bibinitperiod},
+           given={Yue},
+           giveni={Y\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=f74d9dc115c555f9a6988e76e3f436ca}{%
+           family={Fetcho},
+           familyi={F\bibinitperiod},
+           given={Robert\bibnamedelima N},
+           giveni={R\bibinitperiod\bibinitdelim N\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=742adb0c16f057cd26501bc7ab6d6285}{%
+           family={Zebley},
+           familyi={Z\bibinitperiod},
+           given={Benjamin},
+           giveni={B\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=ac284f231a43e85e912de4f4f119cbe6}{%
+           family={Oathes},
+           familyi={O\bibinitperiod},
+           given={Desmond\bibnamedelima J},
+           giveni={D\bibinitperiod\bibinitdelim J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=3a4e56ba0d5abd6bdbe3b32d3dcce4c8}{%
+           family={Etkin},
+           familyi={E\bibinitperiod},
+           given={Amit},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Nature Publishing Group US, New York}%
+      }
+      \strng{namehash}{20e788ef86df944a4a50812608b11586}
+      \strng{fullhash}{539719ce929d9512202108df4d0af639}
+      \strng{fullhashraw}{539719ce929d9512202108df4d0af639}
+      \strng{bibnamehash}{539719ce929d9512202108df4d0af639}
+      \strng{authorbibnamehash}{539719ce929d9512202108df4d0af639}
+      \strng{authornamehash}{20e788ef86df944a4a50812608b11586}
+      \strng{authorfullhash}{539719ce929d9512202108df4d0af639}
+      \strng{authorfullhashraw}{539719ce929d9512202108df4d0af639}
+      \field{sortinit}{D}
+      \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Nature medicine}
+      \field{number}{1}
+      \field{title}{Resting-state connectivity biomarkers define neurophysiological subtypes of depression}
+      \field{volume}{23}
+      \field{year}{2017}
+      \field{pages}{28\bibrangedash 38}
+      \range{pages}{11}
+    \endentry
+    \entry{Friston2011}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=558c08870d21f7acad878d94e125a377}{%
+           family={Friston},
+           familyi={F\bibinitperiod},
+           given={Karl\bibnamedelima J},
+           giveni={K\bibinitperiod\bibinitdelim J\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {SAGE Publications, Sage CA: Los Angeles, CA}%
+      }
+      \strng{namehash}{558c08870d21f7acad878d94e125a377}
+      \strng{fullhash}{558c08870d21f7acad878d94e125a377}
+      \strng{fullhashraw}{558c08870d21f7acad878d94e125a377}
+      \strng{bibnamehash}{558c08870d21f7acad878d94e125a377}
+      \strng{authorbibnamehash}{558c08870d21f7acad878d94e125a377}
+      \strng{authornamehash}{558c08870d21f7acad878d94e125a377}
+      \strng{authorfullhash}{558c08870d21f7acad878d94e125a377}
+      \strng{authorfullhashraw}{558c08870d21f7acad878d94e125a377}
+      \field{sortinit}{F}
+      \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Brain connectivity}
+      \field{number}{1}
+      \field{title}{Functional and effective connectivity: a review}
+      \field{volume}{1}
+      \field{year}{2011}
+      \field{pages}{13\bibrangedash 36}
+      \range{pages}{24}
+    \endentry
+    \entry{Friston2014}{article}{}{}
+      \name{author}{4}{}{%
+        {{un=0,uniquepart=base,hash=558c08870d21f7acad878d94e125a377}{%
+           family={Friston},
+           familyi={F\bibinitperiod},
+           given={Karl\bibnamedelima J},
+           giveni={K\bibinitperiod\bibinitdelim J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=b3e1b28e18a61c5588973096784d0c22}{%
+           family={Kahan},
+           familyi={K\bibinitperiod},
+           given={Joshua},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=bc97edff1a5473c6195e3c98e7f39358}{%
+           family={Biswal},
+           familyi={B\bibinitperiod},
+           given={Bharat},
+           giveni={B\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=4d0394fc2cd09eca6125708d98330ce4}{%
+           family={Razi},
+           familyi={R\bibinitperiod},
+           given={Adeel},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Elsevier}%
+      }
+      \strng{namehash}{4d2eb0daa411155bb357b1254b5ffb8a}
+      \strng{fullhash}{a4e57fcddfc1ce92f4652dff9aafc6ef}
+      \strng{fullhashraw}{a4e57fcddfc1ce92f4652dff9aafc6ef}
+      \strng{bibnamehash}{a4e57fcddfc1ce92f4652dff9aafc6ef}
+      \strng{authorbibnamehash}{a4e57fcddfc1ce92f4652dff9aafc6ef}
+      \strng{authornamehash}{4d2eb0daa411155bb357b1254b5ffb8a}
+      \strng{authorfullhash}{a4e57fcddfc1ce92f4652dff9aafc6ef}
+      \strng{authorfullhashraw}{a4e57fcddfc1ce92f4652dff9aafc6ef}
+      \field{extraname}{1}
+      \field{sortinit}{F}
+      \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
+      \field{extradate}{1}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Neuroimage}
+      \field{title}{A {DCM} for resting state {fMRI}}
+      \field{volume}{94}
+      \field{year}{2014}
+      \field{pages}{396\bibrangedash 407}
+      \range{pages}{12}
+    \endentry
+    \entry{FristonNodesModes2014}{article}{}{}
+      \name{author}{5}{}{%
+        {{un=0,uniquepart=base,hash=558c08870d21f7acad878d94e125a377}{%
+           family={Friston},
+           familyi={F\bibinitperiod},
+           given={Karl\bibnamedelima J},
+           giveni={K\bibinitperiod\bibinitdelim J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=b3e1b28e18a61c5588973096784d0c22}{%
+           family={Kahan},
+           familyi={K\bibinitperiod},
+           given={Joshua},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=4d0394fc2cd09eca6125708d98330ce4}{%
+           family={Razi},
+           familyi={R\bibinitperiod},
+           given={Adeel},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=0e0676e6d5237c94d30b708851df1f27}{%
+           family={Stephan},
+           familyi={S\bibinitperiod},
+           given={Klaas\bibnamedelima Enno},
+           giveni={K\bibinitperiod\bibinitdelim E\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=45ad603551aca6e1246f0e73c18c6eed}{%
+           family={Sporns},
+           familyi={S\bibinitperiod},
+           given={Olaf},
+           giveni={O\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Elsevier}%
+      }
+      \strng{namehash}{4d2eb0daa411155bb357b1254b5ffb8a}
+      \strng{fullhash}{15c037efa265fff5f770829772109650}
+      \strng{fullhashraw}{15c037efa265fff5f770829772109650}
+      \strng{bibnamehash}{15c037efa265fff5f770829772109650}
+      \strng{authorbibnamehash}{15c037efa265fff5f770829772109650}
+      \strng{authornamehash}{4d2eb0daa411155bb357b1254b5ffb8a}
+      \strng{authorfullhash}{15c037efa265fff5f770829772109650}
+      \strng{authorfullhashraw}{15c037efa265fff5f770829772109650}
+      \field{extraname}{2}
+      \field{sortinit}{F}
+      \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
+      \field{extradate}{2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{NeuroImage}
+      \field{title}{On nodes and modes in resting state {fMRI}}
+      \field{volume}{99}
+      \field{year}{2014}
+      \field{pages}{533\bibrangedash 547}
+      \range{pages}{15}
+    \endentry
+    \entry{Galioulline2023}{article}{}{}
+      \name{author}{6}{}{%
+        {{un=0,uniquepart=base,hash=b066ccf2fbb2074566416c64e1a1aebf}{%
+           family={Galioulline},
+           familyi={G\bibinitperiod},
+           given={Herman},
+           giveni={H\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=b5812f2e3b0d147e87e38918b7d38956}{%
+           family={Frässle},
+           familyi={F\bibinitperiod},
+           given={Stefan},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=0b7c69f7dc4f1a8822391ca84368a23f}{%
+           family={Harrison},
+           familyi={H\bibinitperiod},
+           given={Samuel\bibnamedelima J},
+           giveni={S\bibinitperiod\bibinitdelim J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=7fb197d5f7b5d0e4042a021821923c0a}{%
+           family={Pereira},
+           familyi={P\bibinitperiod},
+           given={Inês},
+           giveni={I\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=15b5dbf1c93954c34e50142325963582}{%
+           family={Heinzle},
+           familyi={H\bibinitperiod},
+           given={Jakob},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=0e0676e6d5237c94d30b708851df1f27}{%
+           family={Stephan},
+           familyi={S\bibinitperiod},
+           given={Klaas\bibnamedelima Enno},
+           giveni={K\bibinitperiod\bibinitdelim E\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Elsevier}%
+      }
+      \strng{namehash}{2ac2a86440dd6c508a599c682b41bacf}
+      \strng{fullhash}{538147c8f7ab29c8312695ec1c41009c}
+      \strng{fullhashraw}{538147c8f7ab29c8312695ec1c41009c}
+      \strng{bibnamehash}{538147c8f7ab29c8312695ec1c41009c}
+      \strng{authorbibnamehash}{538147c8f7ab29c8312695ec1c41009c}
+      \strng{authornamehash}{2ac2a86440dd6c508a599c682b41bacf}
+      \strng{authorfullhash}{538147c8f7ab29c8312695ec1c41009c}
+      \strng{authorfullhashraw}{538147c8f7ab29c8312695ec1c41009c}
+      \field{sortinit}{G}
+      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{NeuroImage}
+      \field{title}{Predicting future depressive episodes from resting-state fMRI with generative embedding}
+      \field{volume}{273}
+      \field{year}{2023}
+      \field{pages}{119986}
+      \range{pages}{1}
+    \endentry
+    \entry{Mityagin2020ZeroSet}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=873ee6e05b63b943678c40ff930fe783}{%
+           family={Mityagin},
+           familyi={M\bibinitperiod},
+           given={B.\bibnamedelimi S.},
+           giveni={B\bibinitperiod\bibinitdelim S\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{873ee6e05b63b943678c40ff930fe783}
+      \strng{fullhash}{873ee6e05b63b943678c40ff930fe783}
+      \strng{fullhashraw}{873ee6e05b63b943678c40ff930fe783}
+      \strng{bibnamehash}{873ee6e05b63b943678c40ff930fe783}
+      \strng{authorbibnamehash}{873ee6e05b63b943678c40ff930fe783}
+      \strng{authornamehash}{873ee6e05b63b943678c40ff930fe783}
+      \strng{authorfullhash}{873ee6e05b63b943678c40ff930fe783}
+      \strng{authorfullhashraw}{873ee6e05b63b943678c40ff930fe783}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Mathematical Notes}
+      \field{number}{3}
+      \field{title}{The Zero Set of a Real Analytic Function}
+      \field{volume}{107}
+      \field{year}{2020}
+      \field{pages}{529\bibrangedash 530}
+      \range{pages}{2}
+    \endentry
+    \entry{Novelli2024}{article}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=56894beb24fe36edccbefb6f2163b0e2}{%
+           family={Novelli},
+           familyi={N\bibinitperiod},
+           given={Leonardo},
+           giveni={L\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=9f452a84796a900973333b32a5f8bc61}{%
+           family={Friston},
+           familyi={F\bibinitperiod},
+           given={Karl},
+           giveni={K\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=4d0394fc2cd09eca6125708d98330ce4}{%
+           family={Razi},
+           familyi={R\bibinitperiod},
+           given={Adeel},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {MIT Press, One Broadway, 12th Floor, Cambridge, Massachusetts 02142, USA~…}%
+      }
+      \strng{namehash}{bebe3f36990acb835408b6578146c122}
+      \strng{fullhash}{85994bbc71225c2f656e94581a8adcee}
+      \strng{fullhashraw}{85994bbc71225c2f656e94581a8adcee}
+      \strng{bibnamehash}{85994bbc71225c2f656e94581a8adcee}
+      \strng{authorbibnamehash}{85994bbc71225c2f656e94581a8adcee}
+      \strng{authornamehash}{bebe3f36990acb835408b6578146c122}
+      \strng{authorfullhash}{85994bbc71225c2f656e94581a8adcee}
+      \strng{authorfullhashraw}{85994bbc71225c2f656e94581a8adcee}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Network Neuroscience}
+      \field{number}{1}
+      \field{title}{Spectral dynamic causal modeling: A didactic introduction and its relationship with functional connectivity}
+      \field{volume}{8}
+      \field{year}{2024}
+      \field{pages}{178\bibrangedash 202}
+      \range{pages}{25}
+    \endentry
+    \entry{Razi2015}{article}{}{}
+      \name{author}{4}{}{%
+        {{un=0,uniquepart=base,hash=4d0394fc2cd09eca6125708d98330ce4}{%
+           family={Razi},
+           familyi={R\bibinitperiod},
+           given={Adeel},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=b3e1b28e18a61c5588973096784d0c22}{%
+           family={Kahan},
+           familyi={K\bibinitperiod},
+           given={Joshua},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=972ed9a4debfec29e252f2704e99b3c4}{%
+           family={Rees},
+           familyi={R\bibinitperiod},
+           given={Geraint},
+           giveni={G\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=558c08870d21f7acad878d94e125a377}{%
+           family={Friston},
+           familyi={F\bibinitperiod},
+           given={Karl\bibnamedelima J},
+           giveni={K\bibinitperiod\bibinitdelim J\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Elsevier}%
+      }
+      \strng{namehash}{58331bb451b03fb082962a73553920a4}
+      \strng{fullhash}{442028bd442eb44f24cb7e41121bea73}
+      \strng{fullhashraw}{442028bd442eb44f24cb7e41121bea73}
+      \strng{bibnamehash}{442028bd442eb44f24cb7e41121bea73}
+      \strng{authorbibnamehash}{442028bd442eb44f24cb7e41121bea73}
+      \strng{authornamehash}{58331bb451b03fb082962a73553920a4}
+      \strng{authorfullhash}{442028bd442eb44f24cb7e41121bea73}
+      \strng{authorfullhashraw}{442028bd442eb44f24cb7e41121bea73}
+      \field{sortinit}{R}
+      \field{sortinithash}{5e1c39a9d46ffb6bebd8f801023a9486}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Neuroimage}
+      \field{title}{Construct validation of a DCM for resting state fMRI}
+      \field{volume}{106}
+      \field{year}{2015}
+      \field{pages}{1\bibrangedash 14}
+      \range{pages}{14}
+    \endentry
+    \entry{SteinShakarchi2003}{book}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=1e432a4cd42a48f08962229276035a77}{%
+           family={Stein},
+           familyi={S\bibinitperiod},
+           given={Elias\bibnamedelima M.},
+           giveni={E\bibinitperiod\bibinitdelim M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=11a7d9a61c9004104829d3ea6835494f}{%
+           family={Shakarchi},
+           familyi={S\bibinitperiod},
+           given={Rami},
+           giveni={R\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{location}{1}{%
+        {Princeton, NJ}%
+      }
+      \list{publisher}{1}{%
+        {Princeton University Press}%
+      }
+      \strng{namehash}{b35e88a256824c1766e1ada15efaa66c}
+      \strng{fullhash}{b35e88a256824c1766e1ada15efaa66c}
+      \strng{fullhashraw}{b35e88a256824c1766e1ada15efaa66c}
+      \strng{bibnamehash}{b35e88a256824c1766e1ada15efaa66c}
+      \strng{authorbibnamehash}{b35e88a256824c1766e1ada15efaa66c}
+      \strng{authornamehash}{b35e88a256824c1766e1ada15efaa66c}
+      \strng{authorfullhash}{b35e88a256824c1766e1ada15efaa66c}
+      \strng{authorfullhashraw}{b35e88a256824c1766e1ada15efaa66c}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{isbn}{978-0-691-11385-2}
+      \field{series}{Princeton Lectures in Analysis}
+      \field{title}{Complex Analysis}
+      \field{volume}{2}
+      \field{year}{2003}
+    \endentry
+  \enddatalist
+  \datalist[entry]{apa/global//global/global/global}
+    \entry{Abraham2014Nilearn}{article}{}{}
+      \name{author}{9}{}{%
+        {{un=0,uniquepart=base,hash=316f376c24c97c6ec49cd2e8ac8c8cd5}{%
+           family={Abraham},
+           familyi={A\bibinitperiod},
+           given={Alexandre},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=bab4e5caee2d67831e464ce575022b37}{%
+           family={Pedregosa},
+           familyi={P\bibinitperiod},
+           given={Fabian},
+           giveni={F\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=734f71a3322ced31caaa7b4d91d9f4f2}{%
+           family={Eickenberg},
+           familyi={E\bibinitperiod},
+           given={Michael},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=316e8efde95cbbe662a53fa3bf5165e4}{%
+           family={Gervais},
+           familyi={G\bibinitperiod},
+           given={Philippe},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=8a6c9c0890b96766b8cc7c152d7b86a8}{%
+           family={Mueller},
+           familyi={M\bibinitperiod},
+           given={Andreas},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=cbd0b159e6f95f4c491cdd8647937fed}{%
+           family={Kossaifi},
+           familyi={K\bibinitperiod},
+           given={Jean},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=12ebe424e1c87de156c57e8fa7683f46}{%
+           family={Gramfort},
+           familyi={G\bibinitperiod},
+           given={Alexandre},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=0f3fc06fb9fcbb01b9cc0985eaf0a71c}{%
+           family={Thirion},
+           familyi={T\bibinitperiod},
+           given={Bertrand},
+           giveni={B\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=cfa3239dded54488f9a82a5718d5b927}{%
+           family={Varoquaux},
+           familyi={V\bibinitperiod},
+           given={Gaël},
+           giveni={G\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Frontiers Media SA}%
+      }
+      \strng{namehash}{d0e3fdba531e349d5cb972de02e2424a}
+      \strng{fullhash}{ed7215826f9bb34dc5b81cf803b3711d}
+      \strng{fullhashraw}{ed7215826f9bb34dc5b81cf803b3711d}
+      \strng{bibnamehash}{ed7215826f9bb34dc5b81cf803b3711d}
+      \strng{authorbibnamehash}{ed7215826f9bb34dc5b81cf803b3711d}
+      \strng{authornamehash}{d0e3fdba531e349d5cb972de02e2424a}
+      \strng{authorfullhash}{ed7215826f9bb34dc5b81cf803b3711d}
+      \strng{authorfullhashraw}{ed7215826f9bb34dc5b81cf803b3711d}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Frontiers in neuroinformatics}
+      \field{title}{Machine learning for neuroimaging with scikit-learn}
+      \field{volume}{8}
+      \field{year}{2014}
+      \field{pages}{14}
+      \range{pages}{1}
+    \endentry
+    \entry{Drysdale2017RestingStateBiotypes}{article}{}{}
+      \true{moreauthor}
+      \true{morelabelname}
+      \name{author}{10}{}{%
+        {{un=0,uniquepart=base,hash=01a20a7b9ada1de4149528eefc694110}{%
+           family={Drysdale},
+           familyi={D\bibinitperiod},
+           given={Andrew\bibnamedelima T},
+           giveni={A\bibinitperiod\bibinitdelim T\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=f9e7ea443d187e898c2d1889df3a2087}{%
+           family={Grosenick},
+           familyi={G\bibinitperiod},
+           given={Logan},
+           giveni={L\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=c4e71209ab2459a01d97b4cc2c7fa951}{%
+           family={Downar},
+           familyi={D\bibinitperiod},
+           given={Jonathan},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=1cbf0e07de507031f832a445e4e12ce8}{%
+           family={Dunlop},
+           familyi={D\bibinitperiod},
+           given={Katharine},
+           giveni={K\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=780b739576c55bb1ef86ae831e0b71e1}{%
+           family={Mansouri},
+           familyi={M\bibinitperiod},
+           given={Farrokh},
+           giveni={F\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=49aeed6a7e0468de97a0826a89ae6638}{%
+           family={Meng},
+           familyi={M\bibinitperiod},
+           given={Yue},
+           giveni={Y\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=f74d9dc115c555f9a6988e76e3f436ca}{%
+           family={Fetcho},
+           familyi={F\bibinitperiod},
+           given={Robert\bibnamedelima N},
+           giveni={R\bibinitperiod\bibinitdelim N\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=742adb0c16f057cd26501bc7ab6d6285}{%
+           family={Zebley},
+           familyi={Z\bibinitperiod},
+           given={Benjamin},
+           giveni={B\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=ac284f231a43e85e912de4f4f119cbe6}{%
+           family={Oathes},
+           familyi={O\bibinitperiod},
+           given={Desmond\bibnamedelima J},
+           giveni={D\bibinitperiod\bibinitdelim J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=3a4e56ba0d5abd6bdbe3b32d3dcce4c8}{%
+           family={Etkin},
+           familyi={E\bibinitperiod},
+           given={Amit},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Nature Publishing Group US, New York}%
+      }
+      \strng{namehash}{20e788ef86df944a4a50812608b11586}
+      \strng{fullhash}{539719ce929d9512202108df4d0af639}
+      \strng{fullhashraw}{539719ce929d9512202108df4d0af639}
+      \strng{bibnamehash}{539719ce929d9512202108df4d0af639}
+      \strng{authorbibnamehash}{539719ce929d9512202108df4d0af639}
+      \strng{authornamehash}{20e788ef86df944a4a50812608b11586}
+      \strng{authorfullhash}{539719ce929d9512202108df4d0af639}
+      \strng{authorfullhashraw}{539719ce929d9512202108df4d0af639}
+      \field{sortinit}{D}
+      \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Nature medicine}
+      \field{number}{1}
+      \field{title}{Resting-state connectivity biomarkers define neurophysiological subtypes of depression}
+      \field{volume}{23}
+      \field{year}{2017}
+      \field{pages}{28\bibrangedash 38}
+      \range{pages}{11}
+    \endentry
+    \entry{Friston2011}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=558c08870d21f7acad878d94e125a377}{%
+           family={Friston},
+           familyi={F\bibinitperiod},
+           given={Karl\bibnamedelima J},
+           giveni={K\bibinitperiod\bibinitdelim J\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {SAGE Publications, Sage CA: Los Angeles, CA}%
+      }
+      \strng{namehash}{558c08870d21f7acad878d94e125a377}
+      \strng{fullhash}{558c08870d21f7acad878d94e125a377}
+      \strng{fullhashraw}{558c08870d21f7acad878d94e125a377}
+      \strng{bibnamehash}{558c08870d21f7acad878d94e125a377}
+      \strng{authorbibnamehash}{558c08870d21f7acad878d94e125a377}
+      \strng{authornamehash}{558c08870d21f7acad878d94e125a377}
+      \strng{authorfullhash}{558c08870d21f7acad878d94e125a377}
+      \strng{authorfullhashraw}{558c08870d21f7acad878d94e125a377}
+      \field{sortinit}{F}
+      \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Brain connectivity}
+      \field{number}{1}
+      \field{title}{Functional and effective connectivity: a review}
+      \field{volume}{1}
+      \field{year}{2011}
+      \field{pages}{13\bibrangedash 36}
+      \range{pages}{24}
+    \endentry
+    \entry{Friston2014}{article}{}{}
+      \name{author}{4}{}{%
+        {{un=0,uniquepart=base,hash=558c08870d21f7acad878d94e125a377}{%
+           family={Friston},
+           familyi={F\bibinitperiod},
+           given={Karl\bibnamedelima J},
+           giveni={K\bibinitperiod\bibinitdelim J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=b3e1b28e18a61c5588973096784d0c22}{%
+           family={Kahan},
+           familyi={K\bibinitperiod},
+           given={Joshua},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=bc97edff1a5473c6195e3c98e7f39358}{%
+           family={Biswal},
+           familyi={B\bibinitperiod},
+           given={Bharat},
+           giveni={B\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=4d0394fc2cd09eca6125708d98330ce4}{%
+           family={Razi},
+           familyi={R\bibinitperiod},
+           given={Adeel},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Elsevier}%
+      }
+      \strng{namehash}{4d2eb0daa411155bb357b1254b5ffb8a}
+      \strng{fullhash}{a4e57fcddfc1ce92f4652dff9aafc6ef}
+      \strng{fullhashraw}{a4e57fcddfc1ce92f4652dff9aafc6ef}
+      \strng{bibnamehash}{a4e57fcddfc1ce92f4652dff9aafc6ef}
+      \strng{authorbibnamehash}{a4e57fcddfc1ce92f4652dff9aafc6ef}
+      \strng{authornamehash}{4d2eb0daa411155bb357b1254b5ffb8a}
+      \strng{authorfullhash}{a4e57fcddfc1ce92f4652dff9aafc6ef}
+      \strng{authorfullhashraw}{a4e57fcddfc1ce92f4652dff9aafc6ef}
+      \field{extraname}{1}
+      \field{sortinit}{F}
+      \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
+      \field{extradate}{1}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Neuroimage}
+      \field{title}{A {DCM} for resting state {fMRI}}
+      \field{volume}{94}
+      \field{year}{2014}
+      \field{pages}{396\bibrangedash 407}
+      \range{pages}{12}
+    \endentry
+    \entry{FristonNodesModes2014}{article}{}{}
+      \name{author}{5}{}{%
+        {{un=0,uniquepart=base,hash=558c08870d21f7acad878d94e125a377}{%
+           family={Friston},
+           familyi={F\bibinitperiod},
+           given={Karl\bibnamedelima J},
+           giveni={K\bibinitperiod\bibinitdelim J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=b3e1b28e18a61c5588973096784d0c22}{%
+           family={Kahan},
+           familyi={K\bibinitperiod},
+           given={Joshua},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=4d0394fc2cd09eca6125708d98330ce4}{%
+           family={Razi},
+           familyi={R\bibinitperiod},
+           given={Adeel},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=0e0676e6d5237c94d30b708851df1f27}{%
+           family={Stephan},
+           familyi={S\bibinitperiod},
+           given={Klaas\bibnamedelima Enno},
+           giveni={K\bibinitperiod\bibinitdelim E\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=45ad603551aca6e1246f0e73c18c6eed}{%
+           family={Sporns},
+           familyi={S\bibinitperiod},
+           given={Olaf},
+           giveni={O\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Elsevier}%
+      }
+      \strng{namehash}{4d2eb0daa411155bb357b1254b5ffb8a}
+      \strng{fullhash}{15c037efa265fff5f770829772109650}
+      \strng{fullhashraw}{15c037efa265fff5f770829772109650}
+      \strng{bibnamehash}{15c037efa265fff5f770829772109650}
+      \strng{authorbibnamehash}{15c037efa265fff5f770829772109650}
+      \strng{authornamehash}{4d2eb0daa411155bb357b1254b5ffb8a}
+      \strng{authorfullhash}{15c037efa265fff5f770829772109650}
+      \strng{authorfullhashraw}{15c037efa265fff5f770829772109650}
+      \field{extraname}{2}
+      \field{sortinit}{F}
+      \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
+      \field{extradate}{2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{NeuroImage}
+      \field{title}{On nodes and modes in resting state {fMRI}}
+      \field{volume}{99}
+      \field{year}{2014}
+      \field{pages}{533\bibrangedash 547}
+      \range{pages}{15}
+    \endentry
+    \entry{Galioulline2023}{article}{}{}
+      \name{author}{6}{}{%
+        {{un=0,uniquepart=base,hash=b066ccf2fbb2074566416c64e1a1aebf}{%
+           family={Galioulline},
+           familyi={G\bibinitperiod},
+           given={Herman},
+           giveni={H\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=b5812f2e3b0d147e87e38918b7d38956}{%
+           family={Frässle},
+           familyi={F\bibinitperiod},
+           given={Stefan},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=0b7c69f7dc4f1a8822391ca84368a23f}{%
+           family={Harrison},
+           familyi={H\bibinitperiod},
+           given={Samuel\bibnamedelima J},
+           giveni={S\bibinitperiod\bibinitdelim J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=7fb197d5f7b5d0e4042a021821923c0a}{%
+           family={Pereira},
+           familyi={P\bibinitperiod},
+           given={Inês},
+           giveni={I\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=15b5dbf1c93954c34e50142325963582}{%
+           family={Heinzle},
+           familyi={H\bibinitperiod},
+           given={Jakob},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=0e0676e6d5237c94d30b708851df1f27}{%
+           family={Stephan},
+           familyi={S\bibinitperiod},
+           given={Klaas\bibnamedelima Enno},
+           giveni={K\bibinitperiod\bibinitdelim E\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Elsevier}%
+      }
+      \strng{namehash}{2ac2a86440dd6c508a599c682b41bacf}
+      \strng{fullhash}{538147c8f7ab29c8312695ec1c41009c}
+      \strng{fullhashraw}{538147c8f7ab29c8312695ec1c41009c}
+      \strng{bibnamehash}{538147c8f7ab29c8312695ec1c41009c}
+      \strng{authorbibnamehash}{538147c8f7ab29c8312695ec1c41009c}
+      \strng{authornamehash}{2ac2a86440dd6c508a599c682b41bacf}
+      \strng{authorfullhash}{538147c8f7ab29c8312695ec1c41009c}
+      \strng{authorfullhashraw}{538147c8f7ab29c8312695ec1c41009c}
+      \field{sortinit}{G}
+      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{NeuroImage}
+      \field{title}{Predicting future depressive episodes from resting-state fMRI with generative embedding}
+      \field{volume}{273}
+      \field{year}{2023}
+      \field{pages}{119986}
+      \range{pages}{1}
+    \endentry
+    \entry{Mityagin2020ZeroSet}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=873ee6e05b63b943678c40ff930fe783}{%
+           family={Mityagin},
+           familyi={M\bibinitperiod},
+           given={B.\bibnamedelimi S.},
+           giveni={B\bibinitperiod\bibinitdelim S\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{873ee6e05b63b943678c40ff930fe783}
+      \strng{fullhash}{873ee6e05b63b943678c40ff930fe783}
+      \strng{fullhashraw}{873ee6e05b63b943678c40ff930fe783}
+      \strng{bibnamehash}{873ee6e05b63b943678c40ff930fe783}
+      \strng{authorbibnamehash}{873ee6e05b63b943678c40ff930fe783}
+      \strng{authornamehash}{873ee6e05b63b943678c40ff930fe783}
+      \strng{authorfullhash}{873ee6e05b63b943678c40ff930fe783}
+      \strng{authorfullhashraw}{873ee6e05b63b943678c40ff930fe783}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Mathematical Notes}
+      \field{number}{3}
+      \field{title}{The Zero Set of a Real Analytic Function}
+      \field{volume}{107}
+      \field{year}{2020}
+      \field{pages}{529\bibrangedash 530}
+      \range{pages}{2}
+    \endentry
+    \entry{Novelli2024}{article}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=56894beb24fe36edccbefb6f2163b0e2}{%
+           family={Novelli},
+           familyi={N\bibinitperiod},
+           given={Leonardo},
+           giveni={L\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=9f452a84796a900973333b32a5f8bc61}{%
+           family={Friston},
+           familyi={F\bibinitperiod},
+           given={Karl},
+           giveni={K\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=4d0394fc2cd09eca6125708d98330ce4}{%
+           family={Razi},
+           familyi={R\bibinitperiod},
+           given={Adeel},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {MIT Press, One Broadway, 12th Floor, Cambridge, Massachusetts 02142, USA~…}%
+      }
+      \strng{namehash}{bebe3f36990acb835408b6578146c122}
+      \strng{fullhash}{85994bbc71225c2f656e94581a8adcee}
+      \strng{fullhashraw}{85994bbc71225c2f656e94581a8adcee}
+      \strng{bibnamehash}{85994bbc71225c2f656e94581a8adcee}
+      \strng{authorbibnamehash}{85994bbc71225c2f656e94581a8adcee}
+      \strng{authornamehash}{bebe3f36990acb835408b6578146c122}
+      \strng{authorfullhash}{85994bbc71225c2f656e94581a8adcee}
+      \strng{authorfullhashraw}{85994bbc71225c2f656e94581a8adcee}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Network Neuroscience}
+      \field{number}{1}
+      \field{title}{Spectral dynamic causal modeling: A didactic introduction and its relationship with functional connectivity}
+      \field{volume}{8}
+      \field{year}{2024}
+      \field{pages}{178\bibrangedash 202}
+      \range{pages}{25}
+    \endentry
+    \entry{Razi2015}{article}{}{}
+      \name{author}{4}{}{%
+        {{un=0,uniquepart=base,hash=4d0394fc2cd09eca6125708d98330ce4}{%
+           family={Razi},
+           familyi={R\bibinitperiod},
+           given={Adeel},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=b3e1b28e18a61c5588973096784d0c22}{%
+           family={Kahan},
+           familyi={K\bibinitperiod},
+           given={Joshua},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=972ed9a4debfec29e252f2704e99b3c4}{%
+           family={Rees},
+           familyi={R\bibinitperiod},
+           given={Geraint},
+           giveni={G\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=558c08870d21f7acad878d94e125a377}{%
+           family={Friston},
+           familyi={F\bibinitperiod},
+           given={Karl\bibnamedelima J},
+           giveni={K\bibinitperiod\bibinitdelim J\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Elsevier}%
+      }
+      \strng{namehash}{58331bb451b03fb082962a73553920a4}
+      \strng{fullhash}{442028bd442eb44f24cb7e41121bea73}
+      \strng{fullhashraw}{442028bd442eb44f24cb7e41121bea73}
+      \strng{bibnamehash}{442028bd442eb44f24cb7e41121bea73}
+      \strng{authorbibnamehash}{442028bd442eb44f24cb7e41121bea73}
+      \strng{authornamehash}{58331bb451b03fb082962a73553920a4}
+      \strng{authorfullhash}{442028bd442eb44f24cb7e41121bea73}
+      \strng{authorfullhashraw}{442028bd442eb44f24cb7e41121bea73}
+      \field{sortinit}{R}
+      \field{sortinithash}{5e1c39a9d46ffb6bebd8f801023a9486}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Neuroimage}
+      \field{title}{Construct validation of a DCM for resting state fMRI}
+      \field{volume}{106}
+      \field{year}{2015}
+      \field{pages}{1\bibrangedash 14}
+      \range{pages}{14}
+    \endentry
+    \entry{SteinShakarchi2003}{book}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=1e432a4cd42a48f08962229276035a77}{%
+           family={Stein},
+           familyi={S\bibinitperiod},
+           given={Elias\bibnamedelima M.},
+           giveni={E\bibinitperiod\bibinitdelim M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=11a7d9a61c9004104829d3ea6835494f}{%
+           family={Shakarchi},
+           familyi={S\bibinitperiod},
+           given={Rami},
+           giveni={R\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{location}{1}{%
+        {Princeton, NJ}%
+      }
+      \list{publisher}{1}{%
+        {Princeton University Press}%
+      }
+      \strng{namehash}{b35e88a256824c1766e1ada15efaa66c}
+      \strng{fullhash}{b35e88a256824c1766e1ada15efaa66c}
+      \strng{fullhashraw}{b35e88a256824c1766e1ada15efaa66c}
+      \strng{bibnamehash}{b35e88a256824c1766e1ada15efaa66c}
+      \strng{authorbibnamehash}{b35e88a256824c1766e1ada15efaa66c}
+      \strng{authornamehash}{b35e88a256824c1766e1ada15efaa66c}
+      \strng{authorfullhash}{b35e88a256824c1766e1ada15efaa66c}
+      \strng{authorfullhashraw}{b35e88a256824c1766e1ada15efaa66c}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{isbn}{978-0-691-11385-2}
+      \field{series}{Princeton Lectures in Analysis}
+      \field{title}{Complex Analysis}
+      \field{volume}{2}
+      \field{year}{2003}
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

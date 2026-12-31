@@ -1,0 +1,358 @@
+\RequirePackage{pdfmanagement}
+\documentclass[12pt]{article}
+\usepackage[letterpaper,top=2cm,bottom=2cm,left=2.54cm,right=2.54cm,marginparwidth=1.75cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,bm}
+\usepackage{mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{subcaption}
+\DeclareCaptionFont{elevenpt}{\fontsize{11}{13.6}\selectfont}
+\captionsetup[figure]{font=elevenpt}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+\usepackage{comment}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{float}
+\usepackage{needspace}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\usepackage[backend=biber,style=apa,natbib=true]{biblatex}
+\addbibresource{corr_causation_map_decomposition-v2.bib}
+% Link each author--date citation, including its locator, as one unit.
+% The APA citation macros otherwise link only the date inside the unit.
+\DeclareFieldFormat{bibhyperref}{#1}
+\DeclareCiteCommand{\citep}[\mkbibparens]
+  {\usebibmacro{cite:init}\usebibmacro{prenote}\toggletrue{apa:inpcite}}
+  {\usebibmacro{citeindex}%
+   \bibhyperref{\usebibmacro{cite}\usebibmacro{cite:post}%
+     \usebibmacro{postnote}}}
+  {}
+  {\togglefalse{apa:inpcite}}
+\DeclareCiteCommand{\citealp}
+  {\usebibmacro{cite:init}\usebibmacro{prenote}\toggletrue{apa:inpcite}}
+  {\usebibmacro{citeindex}%
+   \bibhyperref{\usebibmacro{cite}\usebibmacro{cite:post}%
+     \usebibmacro{postnote}}}
+  {}
+  {\togglefalse{apa:inpcite}}
+\DeclareCiteCommand{\citet}
+  {\usebibmacro{cite:init}\setcounter{textcitecount}{0}%
+   \setcounter{textcitetotal}{1}}
+  {\usebibmacro{citeindex}%
+   \bibhyperref{\usebibmacro{textcite}\usebibmacro{cite:post}%
+     \usebibmacro{textcite:postnote}}}
+  {}
+  {}
+% The custom commands retain APA's parenthetical and narrative delimiters.
+\DeclareDelimcontextAlias{citep}{parencite}
+\DeclareDelimcontextAlias{citealp}{parencite}
+\DeclareDelimcontextAlias{citet}{textcite}
+\AtEveryBibitem{\clearfield{annotation}}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\raggedbottom
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\renewcommand\section{\@startsection{section}{1}{\z@}{1ex plus .3ex minus .1ex}{.35ex plus .1ex}{\normalfont\Large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{.6ex plus .2ex minus .1ex}{.25ex plus .08ex}{\normalfont\large\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}{.4ex plus .1ex minus .1ex}{.2ex plus .05ex}{\normalfont\normalsize\bfseries}}
+\newcommand{\AppendixAEquationRef}[1]{%
+  \hyperref[A-#1]{(\ref*{A-#1})}%
+}
+\input{build/appendix_label_map.tex}
+\newcommand{\AppendixEquation}[2]{%
+  \begingroup
+  \edef\AppendixLabel{\csname AppendixLabel#1#2\endcsname}%
+  \hyperref[\AppendixLabel]{(\ref*{\AppendixLabel})}%
+  \endgroup
+}
+\makeatother
+\renewenvironment{abstract}{%
+  \noindent{\bfseries \abstractname}\par\vspace{-4pt}\noindent\ignorespaces
+}{}
+% --- notation shorthands ---
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\vech}{\operatorname{vech}}
+\newcommand{\vc}{\operatorname{vec}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\Imag}{\operatorname{Im}}
+\newcommand{\Lop}{\mathcal{L}}
+\newcommand{\Mbf}{\mathbf{M}}
+\newcommand{\Kbf}{\mathbf{K}}
+\newcommand{\E}{\mathbb{E}}
+\DeclareMathOperator{\atantwo}{atan2}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\RL}{\mathbf{R}_{\boldsymbol{\Lambda}}}
+\newcommand{\Gap}{\operatorname{Gap}}
+\title{A spatial-temporal decomposition of a map from causal to correlational brain connectivity at rest}
+\author{Yaohui Ding}
+\begin{document}
+\setcounter{secnumdepth}{-1}
+\maketitle
+% ======================================================================
+\begin{abstract}
+Correlational brain connectivity, roughly speaking, tells us how the activity from different brain regions covaries. Causal brain connectivity, on the other hand, describes how different brain regions causally influence each other. Both types of brain connectivity at rest are commonly used for psychiatric classification in researc settings, which is an important goal in computational psychiatry. Spectral dynamic causal modeling (spDCM) is a widely used framework for inferring causal brain connectivity from resting state functional magnetic resonance imaging data. Crucially, spDCM entails a deterministic function (map) from causal to correlational brain connectivity, which can be expressed as a matrix-valued complex integral in the frequency domain. In the current study, we solve this matrix-valued integral and derive an analytic formula linking causal and correlational (more precisely covariance) patterns of brain connectivity. We show that this formula satisfies a Lyapunov equation with causal connectivity-dependent forcing, which can be interpreted as the symmetrized state--noise cross-covariance at zero lag. Finally, we also show that the steady-state covariance is a linear combination of the spatial source of variation with weights that are highly nonlinear functions of the causal connectivity and the rate parameters of the noise spectra. Together, our formula helps explain how intrinsic neuronal dynamics and the temporal and spatial characteristics of noise fluctuation jointly shape the covariance patterns of brain activity at rest.
+\end{abstract}
+\par\smallskip
+\noindent\textbf{Keywords:} resting state brain connectivity; spectral dynamic causal modeling; Lyapunov equation; colored noise
+% ======================================================================
+\section{Introduction}
+\label{sec:intro}
+\subsection{Psychiatric classification with brain connectivity at rest}
+\label{sec:intro_motivation}
+Correlational and causal patterns of brain connectivity at rest carry different kinds of information about a brain network of interest. Metrics of correlational brain connectivity are generally symmetric and are often summary statistics of measured brain activity. In contrast, metrics of causal connectivity describe directed interactions among a set of brain regions and are infered from observed brain activity \citep{Friston2011}. Both types of brain connectivity are commonly utilized for psychiatric classification. For example patterns of correlation computed from resting state functional magnetic resonance imaging (fMRI) data, termed resting-state functional connectivity, have been used to define subtypes of depression \citep{Drysdale2017RestingStateBiotypes}. Model-based estimates of causal connectivity among different brain regions at rest, termed resting-state effective connectivity, have also served as features for classifying and predicting future depressive episodes \citep{Galioulline2023}.
+
+
+\subsection{Adoption of spectral DCM for resting state fMRI data analysis}
+To estimate the trend of adopting spectral DCM for resting state fMRI data analysis, we searched OpenAlex, OpenCitations, PubMed, Europe PMC, Crossref, and Semantic Scholar for eligible papers, using keywords ``spectral dynamic causal modeling'',``spectral DCM'',`` dynamic causal modeling'', ``resting state effective connectivity'', ``effective connectivity'', ``resting state functional magnetic resonance imaging'', and ``resting state fMRI'' from 2014 to December 2026. The search yielded 1,295 candidate records. We first performed an automatic screening of these studies using LLMs and then manually screened all studies included in Figure~\ref{fig:spectral_dcm_adoption}. A paper was included if it used spectral DCM to analyze resting-state fMRI data, either as the primary or a secondary analysis. The final set includes 285 journal publications and 13 preprints, which consists of 276 empirical studies and 22 method papers. Of the 276 empirical studies, 63 examined healthy-only cohorts and 213 examined clinical, risk-related, or mixed cohorts.
+
+%\begin{figure}[H]
+\begin{center}
+\centering
+\includegraphics[width=1.00\linewidth,keepaspectratio]{figures/spectral_dcm_adoption/figure1_spectral_dcm_adoption.pdf}
+\end{center}
+%\newpage
+\captionof{figure}{\textbf{A lower-bound estimate of the number papers that included spectral dynamic causal modeling of resting-state fMRI data, 2014--December 2026.} \textbf{(a)} Annual paper counts, separated into empirical and methods papers. \textbf{(b)} Cumulative counts for the two paper types. \textbf{(c)} The 15 most frequently studied clinical conditions among the 276 empirical papers. * Includes both disordered and altered states of consciousness. IGD, TBI, OCD, and MCI denote internet gaming disorder, traumatic brain injury, obsessive-compulsive disorder, and mild cognitive impairment, respectively. The record-level Excel workbook for Figure 1 is in the code repository at \texttt{scripts/figures/spectral\_dcm\_adoption/spectral\_dcm\_papers\_2014\_2026.xlsx}.}
+\label{fig:spectral_dcm_adoption}
+%\end{figure}
+%\vspace{0.6\baselineskip}
+
+\subsection{The current study}
+\label{sec:intro_prior_current}
+\textbf{Motivation.} Despite a growing popularity of using spectral dynamic causal modeling to analyze resting state fMRI data (see Figure~\ref{fig:spectral_dcm_adoption}), an analytic formula linking causal (as defined in spDCM) and correlational patterns of brain connectivity is lacking. This is especially true when the casual connectivity is \textit{asymmetric} and the neuronal noise fluctuation is both temporally- and \textit{spatially-correlated}. Such an analytic relationship can help explain how directed causal brain connectivity gives rise to correlational brain connectivity. An analytic formula relating resting state correlational to causal connectivity is derived in \citet{FristonNodesModes2014}, but with assumptions of \textit{symmetric} casual brain connectivity and \textit{spatially-independent} neural noise fluctuation.
+
+\textbf{Contributions.} \textit{First}, we derive an analytic covariance formula for general $n \times n$ networks with temporally- and spatially-correlated noise assumption. \textit{Second}, we prove that the covariance formula satisfies a Lyapunov equation with connectivity-dependent forcing and identify it as the symmetrized state--noise cross-covariance at zero lag. \textit{Third}, we show that the steady state covariance is a linear combination of the spatial source of variation with weights that are highly nonlinear functions of causal brain connectivity and the rate (beta) parameters of the noise spectra. \textit{Fourth}, we extend these results to $n \times n$ networks with region-specific noise spectra.
+
+\section{Methods}
+\subsection{The generative model of spectral dynamic causal modeling}
+\label{sec:intro_sdcm}
+Spectral DCM models the cross-spectral density of resting-state BOLD signals \citep{Friston2014,FristonNodesModes2014,Razi2015} and has two levels. Neuronal activity $\boldsymbol{x}(t)\in\mathbb{R}^{n}$ of $n$ regions evolves according to the following equation,
+\begin{equation}
+\dot{\boldsymbol{x}}(t)=\mathbf{A}\,\boldsymbol{x}(t)+\boldsymbol{w}(t),
+\label{eq:intro_sde}
+\end{equation}
+where $\mathbf{A}$ is the causal brain connectivity (or effective connectivity) matrix and $\boldsymbol{w}(t)$ is neuronal noise.
+The observed BOLD signals, $\boldsymbol{y}(t)\in\mathbb{R}^{m}$ evolve according to
+\begin{equation}
+\boldsymbol{y}(t)=\mathbf{H}\,\boldsymbol{x}(t)+\boldsymbol{e}(t),
+\label{eq:intro_obs}
+\end{equation}
+where $\mathbf{H}$ is an invertible but frequency-dependent matrix that models the hemodynamic response and $\boldsymbol{e}(t)$ is observation noise. To focus on neuronal covariance, we set $\mathbf H=\mathbf I$, $\mathbf e(t)=\mathbf 0$, and $m=n$, so that $\boldsymbol y(t)=\boldsymbol x(t)$. In spectral DCM, the neuronal noise $\mathbf w(t)$ is modeled as a stationary, zero-mean multivariate Gaussian generalized process with idealized power-law spectrum
+\begin{equation}
+\mathbf{S}_w(\omega)=\alpha\,|\omega|^{-\beta}\,\boldsymbol{\Sigma}_w,
+\qquad -1<\beta<1,
+\label{eq:intro_Sw}
+\end{equation}
+where $\boldsymbol\Sigma_w$ is a real, constant, and symmetric positive-semidefinite spatial covariance factor. Setting $\beta=0$ leads to the more conventional white noise assumption and larger $\beta$ concentrates power at lower frequencies. With $\mathbf R(\omega):=(i\omega\mathbf I-\mathbf A)^{-1}$, the cross-spectral density of $\boldsymbol y$ is \citep[][Eq.~22]{Novelli2024}
+\begin{equation}
+\mathbf{G}_y(\omega)
+=\mathbf R(\omega)\,\mathbf S_w(\omega)\,\mathbf R(\omega)^\dagger.
+\label{eq:intro_Gy}
+\end{equation}
+Substituting \eqref{eq:intro_Sw} into \eqref{eq:intro_Gy} and integrating over frequency gives \citep[][Eq.~37]{Novelli2024}
+\begin{equation}
+\boldsymbol{\Sigma}(\mathbf{A},\beta)
+:=\frac{1}{2\pi}\int_{-\infty}^{\infty}\mathbf{G}_y(\omega)\,d\omega
+=\frac{\alpha}{2\pi}\int_{-\infty}^{\infty}|\omega|^{-\beta}\,
+\mathbf R(\omega)\boldsymbol\Sigma_w\mathbf R(\omega)^\dagger\,d\omega.
+\label{eq:intro_sigma}
+\end{equation}
+Spectral DCM thus entails a deterministic map $F:\mathbf{A}\mapsto\boldsymbol{\Sigma}(\mathbf{A},\beta)$ in the frequency domain (Figure~\ref{fig:spectral_dcm_schematic}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,trim=18bp 9bp 15bp 2bp,clip,keepaspectratio]{figures/spectral_dcm_schematic/spectral_dcm_schematic.pdf}
+\caption{\textbf{A schematic of the generative model in spectral dynamic causal modeling} \citep{Friston2014,Novelli2024}. The brain slice is from the MNI152 template distributed with Nilearn \citep{Abraham2014Nilearn}. We use four default-mode regions (mPFC, PCC, L-IPC, and R-IPC) to illustrate a directed network. Thicker arrows indicate stronger causal influences. The matrix panels contrast a nondiagonal spatial covariance factor, asymmetric causal connectivity, and symmetric steady state covariance. Colored bars identify the four brain regions. Parameter values are illustrative and we make the following simplifiying assumptions. Neuronal noise spectrum has unit amplitude ($\alpha=1$), unit marginal spatial variance, and a power-law exponent of 0.5 ($\beta=0$), and observation noise is set to zero.}
+\label{fig:spectral_dcm_schematic}
+\end{figure}
+
+\subsection{Techniques}
+\textbf{Matrix diagonalization, Hadamard products, and parity.} In Appendix A, diagonalizing $\mathbf A$ places both resolvents in the eigenbasis and reduces the matrix-valued integral to an entrywise Hadamard product (Eq.~\AppendixAEquationRef{eq:Sigma_hadamard}). Parity removes the odd term in Eq.~\AppendixAEquationRef{eq:q_rational}, yielding Eq.~\AppendixAEquationRef{eq:q_reduced}. Partial fractions then reduce the remaining integral to two evaluations of a single scalar integral (Eqs.~\AppendixAEquationRef{eq:pf_general}--\AppendixAEquationRef{eq:q_two_integrals}).
+
+\smallskip
+\textbf{Change of variables, Euler's beta integral, and analytic continuation.} In Appendix B, scaling and the substitution $t=\xi^2$ reduce the elementary integral to Euler's beta integral (Eqs.~\AppendixEquation{B}{1}--\AppendixEquation{B}{6}). The reflection formula gives the scalar closed form (Eq.~\AppendixEquation{B}{9}). Analytic continuation extends this identity to complex eigenvalues with negative real parts and justifies the resulting formula in Eq.~\AppendixEquation{B}{10}.
+
+\smallskip
+\textbf{Lyapunov operator and Kronecker vectorization.} In Appendix C, diagonal Hadamard identities give the basis-free covariance formula (Eqs.~\AppendixEquation{C}{10}--\AppendixEquation{C}{11}). Then we define the Lyapunov operator, which leads to the Lyapunov equation in Eq.~\AppendixEquation{C}{13} after a series of algebraic substitution. Column-stacking vectorization gives a linear system with a Kronecker sum (Eq.~\AppendixEquation{C}{21}). Hurwitz stability makes that sum invertible and yields the vectorized solution (Eq.~\AppendixEquation{C}{22}).
+
+\smallskip
+\textbf{State-noise cross-covariance interpretation of the forcing.} In Appendix D, we first take the Fourier transformation of the stationary solution to get the state--noise cross-spectrum (Eqs.~\AppendixEquation{D}{1}--\AppendixEquation{D}{4}). Then we define the zero-lag state-noise cross covariance in (Eq.~\AppendixEquation{D}{5}). Expanding the resolvent, canceling the odd term, and applying the scalar identity from Appendix B, we get a closed-form solution for this cross-covariance (Eqs.~\AppendixEquation{D}{6}--\AppendixEquation{D}{11}).
+
+\smallskip
+\textbf{Pairwise decomposition and superposition.} In Appendix E, the regional noise spectrum is expanded into the contribution of a symmetric pair, each carrying the average exponent $\beta_{ij}=(\beta_i+\beta_j)/2$ (Eqs.~\AppendixEquation{E}{2} and \AppendixEquation{E}{5}). Linearity gives the basis-free regional covariance formula (Eq.~\AppendixEquation{E}{8}), with pairwise white-noise reference matrices defined by Lyapunov equations (Eq.~\AppendixEquation{E}{9}). Summing the pairwise forcing terms yields the regional Lyapunov equation (Eq.~\AppendixEquation{E}{11}).
+
+\subsection{AI Use Disclosure}
+Large language models (LLMs) were used to help with the derivations in Appendices~\hyperref[appendix:A]{A}--\hyperref[appendix:E]{E}. LMMs were also used for preparing the manuscript. Use of these AI tools were under the author's iterative guidance, supervision, and revision. Finally, the author is solely responsible for the results and conclusions presented in the current manuscript.
+% ======================================================================
+\section{Results}\label{sec:results}
+\subsection{The eigenbasis covariance formula for \texorpdfstring{$n\times n$}{n x n} networks}
+Assume $\mathbf A$ is diagonalizable and Hurwitz
+stable, $\boldsymbol\Sigma_w=\boldsymbol\Sigma_w^\top\succeq\mathbf0$,
+$\alpha>0$, and $-1<\beta<1$. Write
+$\mathbf A=\mathbf P\boldsymbol\Lambda\mathbf P^{-1}$, where
+$\boldsymbol\Lambda=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$,
+and let $\mathbf M_w=\mathbf P^{-1}\boldsymbol\Sigma_w\mathbf P^{-\dagger}$.
+Evaluating the frequency integral in \eqref{eq:intro_sigma} yields the following formula for the steady-state covariance,
+Appendix~C, Eq.~\AppendixEquation{C}{1}:
+\begin{equation}
+\boldsymbol\Sigma(\mathbf A,\beta)
+=\eta_\beta\,\mathbf P\left\{
+\mathbf M_w\circ\left[
+\frac{(-\lambda_k)^{-\beta}}{-(\lambda_k+\bar\lambda_l)}
++\frac{(-\bar\lambda_l)^{-\beta}}{-(\lambda_k+\bar\lambda_l)}
+\right]_{k,l=1}^n\right\}\mathbf P^\dagger,
+\label{eq:results_eigenbasis_covariance}
+\end{equation}
+where $\eta_\beta=\alpha/[2\cos(\pi\beta/2)]$ and $\circ$ denotes the
+Hadamard product.
+
+\subsection{The basis-free covariance formula for \texorpdfstring{$n\times n$}{n x n} networks}
+\label{sec:results_nbyn_network}
+Appendix~C rewrites \eqref{eq:results_eigenbasis_covariance} without reference to an eigenbasis
+(Eq.~\AppendixEquation{C}{10}):
+\begin{equation}
+    \boldsymbol\Sigma(\mathbf A,\beta)
+    =\frac{\alpha}{2\cos(\pi\beta/2)}\Bigl[
+    (-\mathbf A)^{-\beta}\boldsymbol\Sigma(\mathbf A,0)
+    +\boldsymbol\Sigma(\mathbf A,0)[(-\mathbf A)^{-\beta}]^\top\Bigr],
+    \label{eq:results_general_covariance}
+\end{equation}
+Here $\boldsymbol\Sigma(\mathbf A,0)$ is defined for $\alpha=1$, $\beta=0$,
+and the same $\boldsymbol\Sigma_w$ and is the unique solution of
+\begin{equation}
+    \mathbf A\boldsymbol\Sigma(\mathbf A,0)
+    +\boldsymbol\Sigma(\mathbf A,0)\mathbf A^\top
+    +\boldsymbol\Sigma_w=\mathbf 0.
+    \label{eq:results_white_noise_lyapunov}
+\end{equation}
+For the colored-noise equations below, $\eta_\beta$ has the value defined above.
+
+\subsection{The covariance formula satisfies a Lyapunov equation}
+\label{sec:results_lyapunov}
+The covariance formula \eqref{eq:results_general_covariance} satisfies the
+continuous-time algebraic Lyapunov equation derived in
+Appendix~C, Eq.~\AppendixEquation{C}{13}:
+\begin{equation}
+\mathbf{A}\boldsymbol{\Sigma}(\mathbf A,\beta)
+    +\boldsymbol{\Sigma}(\mathbf A,\beta)\mathbf{A}^\top
+    +\eta_\beta\Bigl[(-\mathbf{A})^{-\beta}\boldsymbol{\Sigma}_w
+    +\boldsymbol{\Sigma}_w\bigl[(-\mathbf{A})^{-\beta}\bigr]^{\top}\Bigr]
+    =\mathbf{0}.
+    \label{eq:results_lyapunov_colored}
+\end{equation}
+
+Furthermore, we show in Appendix D (Eqs.~\AppendixEquation{D}{5}--\AppendixEquation{D}{11}) that
+\begin{equation}
+    \boldsymbol{\Sigma}_{xw}
+    =\eta_\beta(-\mathbf A)^{-\beta}\boldsymbol{\Sigma}_w.
+    \label{eq:results_cross_covariance}
+\end{equation}
+Consequently, the forcing in \eqref{eq:results_lyapunov_colored} equals
+$\boldsymbol\Sigma_{xw}+\boldsymbol\Sigma_{xw}^\top$, yielding
+Appendix~D, Eq.~\AppendixEquation{D}{12}:
+\begin{equation}
+    \mathbf A\boldsymbol{\Sigma}(\mathbf A,\beta)
+    +\boldsymbol{\Sigma}(\mathbf A,\beta)\mathbf A^\top
+    +\boldsymbol{\Sigma}_{xw}+\boldsymbol{\Sigma}_{xw}^{\top}
+    =\mathbf 0 .
+    \label{eq:results_cross_covariance_balance}
+\end{equation}
+
+\subsection{A spatial-temporal decomposition of the steady state covariance}
+\label{sec:results_triple_operator}
+Applying column-stacking vectorization, denoted by $\vc\mathbf X$ for a matrix
+$\mathbf X$, to \eqref{eq:results_lyapunov_colored} converts it into a system of linear equations. Here $\otimes$
+denotes the Kronecker product. Hurwitz stability makes the Kronecker sum
+$\mathbf I\otimes\mathbf A+\mathbf A\otimes\mathbf I$ invertible. The
+solution from Appendix~C, Eq.~\AppendixEquation{C}{22} is
+\begin{equation}
+\vc\boldsymbol\Sigma
+={}
+\underbrace{-\bigl(\mathbf I\otimes\mathbf A+\mathbf A\otimes\mathbf I\bigr)^{-1}}
+_{\mathcal P_{\mathbf A}}
+\underbrace{\left\{\eta_\beta\bigl[\mathbf I\otimes(-\mathbf A)^{-\beta}
++(-\mathbf A)^{-\beta}\otimes\mathbf I\bigr]\right\}}
+_{\mathcal T_{\beta,\mathbf A}}
+\underbrace{\vc\boldsymbol\Sigma_w}
+_{\mathbf v_w},
+\label{eq:results_vectorized_lyapunov}
+\end{equation}
+where $\boldsymbol\Sigma:=\boldsymbol\Sigma(\mathbf A,\beta)$, and
+\begin{equation*}
+\begin{aligned}
+\mathcal P_{\mathbf A}&:\quad \text{intrinsic dynamics (white noise limit)},\\
+\mathcal T_{\beta,\mathbf A}&:\quad \text{effect of temporal correlation (connectivity-dependent)},
+\\
+\mathbf v_w&:\quad \text{effect of spatial correlation (linearly combined)}.
+\end{aligned}
+\end{equation*}
+
+\hyperref[appendix:E]{Appendix~E} extends the covariance formula
+(Eq.~\AppendixEquation{E}{8}) and Lyapunov equation
+(Eq.~\AppendixEquation{E}{11}) to region-specific exponents and correlated
+inputs. Each input pair then carries the average of its two regional exponents.
+
+\section{Discussion}
+\label{sec:discussion}
+\subsection{Steady-state covariance expressed in the eigenmodes of effective connectivity}
+The formula in Eq.~\eqref{eq:results_eigenbasis_covariance} expresses the steady state covariance matrix ($\boldsymbol\Sigma=\mathbf P[\cdots]\mathbf P^\dagger$) in terms of the right eigenmodes (columns of $\mathbf P$) of the effective connectivity matrix ($\mathbf A=\mathbf P \boldsymbol\Lambda \mathbf P^{-1}$). The two matrices share eigenmodes when $\mathbf A$ is symmetric and the spatial covariance operator is diagonal and isotropic ($\boldsymbol\Sigma_w=\sigma \boldsymbol{I}$). This is because, the eigenvectors of $\mathbf A$ can be chosen in a way such that they form a real and orthonormal matrix, i.e., $\mathbf P^{-1}=\mathbf P^{T}=\mathbf P^{\dagger} $ and $\mathbf P \mathbf P^{\dagger}=\mathbf P^{\dagger} \mathbf P =\boldsymbol{I}$. Therefore, $\mathbf M_w=\mathbf P^{-1}\boldsymbol{\Sigma_w}\mathbf P^{-\dagger}=\boldsymbol{\Sigma_w} (\mathbf P^{-1}\mathbf P^{-\dagger})=\boldsymbol{\Sigma_w} (\mathbf P^{\dagger} \mathbf P)^{-1}=\sigma \boldsymbol{I}$. Each entry inside the braces in Eq.~\eqref{eq:results_eigenbasis_covariance} depends nonlinearly on $\beta$ and a pair of eigenvalues of $\mathbf A$ (one conjugated), and scales linearly with $\alpha$. These agree with one of the main results that are proven in \citet{FristonNodesModes2014}, which assumes symmetric effective connectivity
+and spatially independent and equal-variance noise fluctuations. The covariance formula from our study (Eq.~\eqref{eq:results_eigenbasis_covariance}) generalizes to asymmetric, Hurwitz-stable
+$\mathbf A$ and spatially correlated covariance factor $\boldsymbol\Sigma_w$.
+
+
+\subsection{A Lyapunov equation with connectivity-dependent forcing}
+Equation~\eqref{eq:results_lyapunov_colored} shows that the steady-state covariance solves a continuous-time Lyapunov equation. For fixed $\mathbf A$, $\beta$, and $\boldsymbol\Sigma_w$, it is linear in the unknown $\boldsymbol\Sigma$ and has a unique solution when $\mathbf A$ is Hurwitz stable. Unlike the white noise ($\beta=0$) scenario, the forcing term $(-\mathbf{A})^{-\beta}\boldsymbol{\Sigma}_w+\boldsymbol{\Sigma}_w\bigl[(-\mathbf{A})^{-\beta}\bigr]^{\top}$ in equation~\eqref{eq:results_lyapunov_colored}, however, depends on a fractional matrix power of the effective connectivity ($(-\mathbf{A})^{-\beta}$). This shows that the effect of temporally-correlated noise is connectivity-dependent. Conversely, the same causal connectivity matrix ($\mathbf{A}$) can lead to different steady state covariance, when $\beta$ values are different. Additionally, equations \eqref{eq:results_cross_covariance} and \eqref{eq:results_cross_covariance_balance} show that the forcing can also be interpreted as symmetrized state-noise cross-covariance($\boldsymbol\Sigma_{xw}+{\boldsymbol\Sigma^T_{xw}}$) at zero-lag. At $\beta=0$, the matrix power becomes the identity and the symmetrized cross-covariance reduces to $\alpha\boldsymbol\Sigma_w$, recovering the standard Lyapunov equation with white-noise forcing.
+
+\subsection{Steady-state covariance as a linear combination of spatial source of variation with weights that depend nonlinearly on $\mathbf A$ and $\beta$}
+In Eq.~\eqref{eq:results_vectorized_lyapunov}, we show that the vectorized covariance can be decomposed into three multiplicative terms with distinct roles,
+\begin{equation*}
+\vc(\boldsymbol\Sigma)=\mathcal P_{\mathbf A}\,
+\mathcal T_{\beta,\mathbf A}\,\mathbf v_w.
+\end{equation*}
+Here $\mathcal P_{\mathbf A}$ denotes the propagation of the intrinsic neuronal dynamics associated with white-noise assumption. The operator $\mathcal T_{\beta,\mathbf A}$ describes connectivity-dependent temporal coloring, whereas $\mathbf v_w$ specifies the spatial covariance structure of the neuronal noise.
+
+
+\subsection{Limitations and future directions}
+The current study assumes linear time-invariant neuronal dynamics with a
+Hurwitz-stable and diagonalizable effective-connectivity matrix, an idealized power-law spectrum over all frequencies, and---to isolate neuronal covariance---an identity observation map ($\mathbf H=\mathbf I$) with no observation noise. However, we note that nondiagonalizable (defective) Hurwitz-stable matrices form a measure-zero subset of the stable matrices \citep{Mityagin2020ZeroSet}. Exact power laws over the entire frequency axis are idealizations. Band-limited or regularized spectra would be more physiologically realistic. Likewise, though more realistic, a frequency-dependent hemodynamic response complicates the mapping from neuronal covariance to the covariance of observed BOLD signals. Nevertheless, we show in \hyperref[appendix:E]{Appendix~E} (Eq.~\AppendixEquation{E}{8}) that our results generalize to networks with region-specific power-law exponent. Thus, future work should assess how finite frequency cutoffs, frequency-dependent hemodynamics, and observation noise may modify the covariance formulae and their potential Lyapunov representations, if closed-form solutions exist in these scenarios.
+
+
+
+% ======================================================================
+\section*{Code Availability}
+All code necessary to reproduce the manuscript is publicly available at \url{https://github.com/yaohuiding1/corr_causation_map_decomposition}.
+
+%======================================================================
+
+\section*{Acknowledgments}
+The author would like to thank John J.B. Allen, Jessica Andrews-Hanna, and Ying-hui Chou for inspiring his curiosity and interest in the topic of causal modeling of brain connectivity at rest. The author would also like to acknowledge John Pearson, Kevin Kuper, Miles Martinez, and Siyu Wang for helpful discussions on the topic of causal modeling of dynamical systems in general.
+% ======================================================================
+\section{Conflict of Interest}
+The author declares no conflict of interest.
+
+% TODO: add competing-interests statement.
+% Retain these appendix-cited sources in the consolidated bibliography.
+
+\nocite{SteinShakarchi2003}
+
+\printbibliography[title={References}]
+% ======================================================================
+% The files below are the canonical appendix sources for the combined PDF.
+\input{appendices/inline_appendix_A.tex}
+\input{appendices/inline_appendix_B.tex}
+\input{appendices/inline_appendix_C.tex}
+\input{appendices/inline_appendix_D.tex}
+\input{appendices/inline_appendix_E.tex}
+
+
+\end{document}

@@ -1,0 +1,207 @@
+% !TEX root = ../corr_causation_map_decomposition-v2.tex
+% Canonical inline Appendix E source for the combined manuscript.
+\Needspace{6\baselineskip}
+\section*{Appendix E: Extending the Results to $n\times n$ Networks with Region-Specific Noise Exponents}
+\label{appendix:E}
+\renewcommand{\theequation}{E-\arabic{equation}}
+\renewcommand{\theHequation}{E.\arabic{equation}}
+\setcounter{equation}{0}
+% =====================================================================
+
+With $\mathbf A$ real, diagonalizable, and Hurwitz stable as in Appendix~A,
+and $\alpha>0$, let each region $i=1,\ldots,n$ have exponent $\beta_i\in(-1,1)$. Define
+\begin{equation}
+\mathbf D(\omega):=\operatorname{diag}\bigl(
+|\omega|^{-\beta_1/2},\ldots,|\omega|^{-\beta_n/2}\bigr),
+\qquad
+\mathbf S_w(\omega)
+=\alpha\,\mathbf D(\omega)\boldsymbol{\Sigma}_w\mathbf D(\omega).
+\label{E-eq:regional_noise_spectrum}
+\end{equation}
+where $\boldsymbol\Sigma_w\in\mathbb R^{n\times n}$ and
+$\boldsymbol\Sigma_w=\boldsymbol\Sigma_w^\top\succeq\mathbf 0$.
+For every nonzero frequency, $\mathbf D(\omega)$ is real and diagonal, but $\mathbf S_w(\omega)$ need not be diagonal.
+It is positive semidefinite because, for every $\mathbf v\in\mathbb C^n$,
+\begin{equation*}
+\mathbf v^\dagger\mathbf S_w(\omega)\mathbf v
+=\alpha[\mathbf D(\omega)\mathbf v]^\dagger\boldsymbol\Sigma_w[\mathbf D(\omega)\mathbf v]\geq0.
+\end{equation*}
+\textbf{Pairwise decomposition.} The diagonal endogenous-fluctuation spectrum is recovered when $\boldsymbol\Sigma_w$ is diagonal, with regional amplitudes $\alpha(\boldsymbol\Sigma_w)_{ii}$ and exponents in the range considered here.
+Write $\sigma_{ij}:=(\boldsymbol\Sigma_w)_{ij}=\sigma_{ji}$ and, for $1\leq i\leq j\leq n$, define
+\begin{equation}
+\beta_{ij}:=\frac{\beta_i+\beta_j}{2},\quad
+\mathbf Q_{ij}:=
+\begin{cases}
+\sigma_{ii}\mathbf e_i\mathbf e_i^\top,&i=j,\\
+\sigma_{ij}(\mathbf e_i\mathbf e_j^\top+\mathbf e_j\mathbf e_i^\top),&i<j
+\end{cases},\quad
+\boldsymbol\Sigma_w=\sum_{i\leq j}\mathbf Q_{ij}.
+\label{E-eq:regional_pair_definitions}
+\end{equation}
+For $n=2$, the sum in \eqref{E-eq:regional_pair_definitions} is
+\begingroup\small\setlength{\arraycolsep}{3pt}
+\begin{equation}
+\boldsymbol\Sigma_w
+=\mathbf Q_{11}+\mathbf Q_{12}+\mathbf Q_{22}
+=\sigma_{11}\begin{pmatrix}1&0\\0&0\end{pmatrix}
++\sigma_{12}\begin{pmatrix}0&1\\1&0\end{pmatrix}
++\sigma_{22}\begin{pmatrix}0&0\\0&1\end{pmatrix}
+=\begin{pmatrix}\sigma_{11}&\sigma_{12}\\\sigma_{12}&\sigma_{22}\end{pmatrix}.
+\label{E-eq:regional_two_node_expansion}
+\end{equation}
+\endgroup
+The $i=j$ terms provide the diagonal entries $\sigma_{ii}$, while each $i<j$ term provides both symmetric off-diagonal entries $\sigma_{ij}=\sigma_{ji}$. Thus the sum reconstructs $\boldsymbol\Sigma_w$ entry by entry.
+\begin{equation}
+\begin{aligned}
+\mathbf S_w(\omega)
+&=\alpha
+\begin{pmatrix}|\omega|^{-\beta_1/2}&0\\0&|\omega|^{-\beta_2/2}\end{pmatrix}
+\begin{pmatrix}\sigma_{11}&\sigma_{12}\\\sigma_{12}&\sigma_{22}\end{pmatrix}
+\begin{pmatrix}|\omega|^{-\beta_1/2}&0\\0&|\omega|^{-\beta_2/2}\end{pmatrix}\\
+&=\alpha
+\begin{pmatrix}|\omega|^{-\beta_1/2}&0\\0&|\omega|^{-\beta_2/2}\end{pmatrix}
+(\mathbf Q_{11}+\mathbf Q_{12}+\mathbf Q_{22})
+\begin{pmatrix}|\omega|^{-\beta_1/2}&0\\0&|\omega|^{-\beta_2/2}\end{pmatrix}\\
+&=\alpha\bigl(|\omega|^{-\beta_1}\mathbf Q_{11}
++|\omega|^{-\beta_{12}}\mathbf Q_{12}
++|\omega|^{-\beta_2}\mathbf Q_{22}\bigr).
+\end{aligned}
+\label{E-eq:regional_two_node_spectrum}
+\end{equation}
+Therefore, for $n\times n$ networks, we have
+\begin{equation}
+\mathbf S_w(\omega)
+=\alpha\sum_{i\leq j}|\omega|^{-\beta_{ij}}\mathbf Q_{ij}.
+\label{E-eq:regional_noise_expansion}
+\end{equation}
+Substituting \eqref{E-eq:regional_noise_expansion} into the general spectral covariance relation
+$\boldsymbol\Sigma=(2\pi)^{-1}\int_{\mathbb R}\mathbf R\mathbf S_w\mathbf R^\dagger\,d\omega$ gives
+\begin{equation}
+\boldsymbol\Sigma(\mathbf A;\beta_1,\ldots,\beta_n)
+=\frac{\alpha}{2\pi}\sum_{i\leq j}\int_{\mathbb R}|\omega|^{-\beta_{ij}}
+\mathbf R(\omega;\mathbf A)\mathbf Q_{ij}\mathbf R(\omega;\mathbf A)^\dagger\,d\omega .
+\label{E-eq:regional_covariance_parts}
+\end{equation}
+\textbf{The extended covariance formula and Lyapunov equation.} Let $\boldsymbol\Sigma^{(ij)}$ denote the $(i,j)$ summand in \eqref{E-eq:regional_covariance_parts}.
+Because $-1<\beta_{ij}<1$, each summand converges under Hurwitz stability. The algebraic formulas
+in Appendices~A--C extend by linearity to the possibly indefinite $\mathbf Q_{ij}$. Write
+$\mathbf M^{(ij)}:=\mathbf P^{-1}\mathbf Q_{ij}\mathbf P^{-\dagger}$. Applying the closed form
+\eqref{C-eq:Sigma_closed_Sw} term by term, with $k,l$ indexing eigenvalues, gives
+\begin{equation}
+\begin{aligned}
+\boldsymbol{\Sigma}(\mathbf A;\beta_1,\ldots,\beta_n)
+={}&\sum_{i\leq j}\eta_{\beta_{ij}}\,\mathbf P
+\left\{\mathbf M^{(ij)}\circ\left[
+\frac{(-\lambda_k)^{-\beta_{ij}}+(-\bar\lambda_l)^{-\beta_{ij}}}
+{-(\lambda_k+\bar\lambda_l)}
+\right]_{k,l=1}^{n}\right\}
+\mathbf P^\dagger,
+\end{aligned}
+\label{E-eq:Sigma_closed_regional}
+\end{equation}
+where $\eta_{\beta_{ij}}:=\alpha/[2\cos(\pi\beta_{ij}/2)]$.
+The basis-free form of \eqref{E-eq:Sigma_closed_regional} is
+\begin{equation}
+\boxed{\boldsymbol\Sigma(\mathbf A;\beta_1,\ldots,\beta_n)
+=\sum_{i\leq j}\eta_{\beta_{ij}}\Bigl[
+(-\mathbf A)^{-\beta_{ij}}\boldsymbol\Sigma_0^{(ij)}
++\boldsymbol\Sigma_0^{(ij)}[(-\mathbf A)^{-\beta_{ij}}]^\top\Bigr]}.
+\label{E-eq:Sigma_basisfree_regional}
+\end{equation}
+Each $\boldsymbol\Sigma_0^{(ij)}$ is the unique solution of the pairwise Lyapunov equation below
+and need not be positive semidefinite. Their sum is the full unit-amplitude
+($\alpha=1$) white-noise covariance:
+\begin{equation}
+\mathbf A\boldsymbol\Sigma_0^{(ij)}
++\boldsymbol\Sigma_0^{(ij)}\mathbf A^\top
++\mathbf Q_{ij}=\mathbf0\quad(i\leq j),\qquad
+\sum_{i\leq j}\boldsymbol\Sigma_0^{(ij)}=\boldsymbol\Sigma(\mathbf A,0).
+\label{E-eq:Sigma_white_noise_regional}
+\end{equation}
+
+By the same linearity, \eqref{C-eq:lyap_colored_Sw} applied to each pair contribution gives
+\begin{equation}
+\mathbf A\boldsymbol{\Sigma}^{(ij)}+\boldsymbol{\Sigma}^{(ij)}\mathbf A^\top
++\eta_{\beta_{ij}}\left[
+(-\mathbf A)^{-\beta_{ij}}\mathbf Q_{ij}
++\mathbf Q_{ij}[(-\mathbf A)^{-\beta_{ij}}]^\top
+\right]=\mathbf0.
+\label{E-eq:regional_lyapunov_part}
+\end{equation}
+Writing $\boldsymbol\Sigma:=\boldsymbol\Sigma(\mathbf A;\beta_1,\ldots,\beta_n)$
+for the remainder of this appendix and summing over all pairs yields
+\begin{equation}
+\boxed{
+\begin{aligned}
+\mathbf A\boldsymbol{\Sigma}+\boldsymbol{\Sigma}\mathbf A^\top
++\sum_{i\leq j}\eta_{\beta_{ij}}\left[
+(-\mathbf A)^{-\beta_{ij}}\mathbf Q_{ij}
++\mathbf Q_{ij}[(-\mathbf A)^{-\beta_{ij}}]^\top
+\right]=\mathbf0 .
+\end{aligned}}
+\label{E-eq:lyap_regional}
+\end{equation}
+\textbf{Vectorized solution of the regional Lyapunov equation.}
+The same Kronecker representation applies to \eqref{E-eq:lyap_regional}. Write
+$\mathbf K(\mathbf A):=\mathbf I\otimes\mathbf A+\mathbf A\otimes\mathbf I$, and let
+\begin{equation}
+\mathbf B_{ij}:=(-\mathbf A)^{-\beta_{ij}},
+\qquad
+\mathbf E_{ij}:=\mathbf e_i\mathbf e_j^\top,
+\label{E-eq:regional_vector_definitions}
+\end{equation}
+and define the pair-selection matrices
+\begin{equation}
+\mathbf C_{ij}:=
+\begin{cases}
+\vc(\mathbf E_{ii})\vc(\mathbf E_{ii})^\top,&i=j,\\
+\vc(\mathbf E_{ij}+\mathbf E_{ji})\vc(\mathbf E_{ij})^\top,&i<j.
+\end{cases}
+\label{E-eq:regional_pair_selector}
+\end{equation}
+Because $\boldsymbol\Sigma_w$ is symmetric, its $(i,j)$ entry is selected by
+$\vc(\mathbf E_{ij})^\top\vc(\boldsymbol\Sigma_w)=\sigma_{ij}$. Hence the pair matrices in
+\eqref{E-eq:regional_pair_definitions} obey
+\begin{equation}
+\vc(\mathbf Q_{ij})=\mathbf C_{ij}\vc(\boldsymbol\Sigma_w),
+\qquad i\leq j.
+\label{E-eq:vec_regional_pair}
+\end{equation}
+Vectorizing \eqref{E-eq:lyap_regional} gives
+\begin{equation}
+\begin{aligned}
+\mathbf 0
+={}&\mathbf K(\mathbf A)\vc(\boldsymbol\Sigma)
++\sum_{i\leq j}\eta_{\beta_{ij}}
+\bigl(\mathbf I\otimes\mathbf B_{ij}
++\mathbf B_{ij}\otimes\mathbf I\bigr)\vc(\mathbf Q_{ij})\\
+={}&\mathbf K(\mathbf A)\vc(\boldsymbol\Sigma)
++\sum_{i\leq j}\eta_{\beta_{ij}}
+\bigl(\mathbf I\otimes\mathbf B_{ij}
++\mathbf B_{ij}\otimes\mathbf I\bigr)\mathbf C_{ij}
+\vc(\boldsymbol\Sigma_w).
+\end{aligned}
+\label{E-eq:vec_regional_linear_system}
+\end{equation}
+Since $\mathbf K(\mathbf A)$ is invertible, the covariance is
+\begin{equation}
+\boxed{\begin{aligned}
+\vc(\boldsymbol\Sigma)
+&=-\bigl(\mathbf I\otimes\mathbf A
++\mathbf A\otimes\mathbf I\bigr)^{-1}
+\left\{
+\sum_{i\leq j}\eta_{\beta_{ij}}
+\bigl[\mathbf I\otimes(-\mathbf A)^{-\beta_{ij}}
++(-\mathbf A)^{-\beta_{ij}}\otimes\mathbf I\bigr]\mathbf C_{ij}
+\right\}
+\vc(\boldsymbol\Sigma_w).
+\end{aligned}}
+\label{E-eq:vec_regional_solution}
+\end{equation}
+If every $\beta_i=\beta$, then $\beta_{ij}=\beta$ for all pairs and
+$\sum_{i\leq j}\mathbf Q_{ij}=\boldsymbol{\Sigma}_w$. Thus
+\eqref{E-eq:Sigma_closed_regional} and \eqref{E-eq:lyap_regional} reduce respectively to
+\eqref{C-eq:Sigma_closed_Sw} and \eqref{C-eq:lyap_colored_Sw}. If every $\beta_i=0$, then
+\eqref{E-eq:lyap_regional} reduces to the white-noise Lyapunov equation
+$\mathbf A\boldsymbol{\Sigma}+\boldsymbol{\Sigma}\mathbf A^\top=-\alpha\boldsymbol{\Sigma}_w$;
+at unit amplitude, this agrees with \eqref{C-eq:Sigma_white_noise_balance}.

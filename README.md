@@ -1,101 +1,91 @@
-# A triple-operator decomposition of a map from causal to correlational brain connectivity at rest: intrinsic dynamics, temporal coloring, and spatial covariance
+# A spatial-temporal decomposition of a map from causal to correlational brain connectivity at rest
 
-**Author:** Yaohui Ding, Ph.D.
+**Author:** Yaohui Ding
 
 ## Project overview
 
-Resting-state functional connectivity (RSFC) describes symmetric zero-lag covariance, whereas resting-state effective connectivity (RSEC) describes directed interactions within a dynamical model. In spectral dynamic causal modeling (DCM), their relationship is encoded by a matrix-valued frequency integral. This project derives that forward map analytically for linear neuronal dynamics governed by a real, Hurwitz-stable effective-connectivity matrix $\mathbf A$ and driven by multivariate Gaussian power-law noise with spatial covariance factor $\boldsymbol\Sigma_w$.
-
-For two-region systems and diagonalizable $n\times n$ networks, the manuscript gives closed-form covariance formulae that allow asymmetric $\mathbf A$ and spatially correlated neuronal noise. It shows that steady-state covariance is the unique solution of a Lyapunov equation with connectivity-dependent forcing. At the white-noise limit $\beta=0$, this becomes the standard continuous-time Lyapunov equation. Vectorizing the solution exposes a three-factor forward map,
-
-## Interactive demonstration
-
-[Launch the interactive colored-noise brain-connectivity demo](https://yaohuiding1.github.io/corr_causation_map_decomposition/Brain-Connectivity-Demo-Colored-Noise.html)
+This project derives an analytic map from causal connectivity to steady-state neuronal covariance in spectral dynamic causal modeling. It allows asymmetric connectivity and neuronal noise with both temporal and spatial correlations. For a Hurwitz-stable, diagonalizable connectivity matrix $\mathbf A$ and power-law noise with exponent $-1<\beta<1$, the covariance is given below, where $\boldsymbol\Sigma_0$ is the unit-amplitude white-noise covariance and $\eta_\beta=\alpha/[2\cos(\pi\beta/2)]$ for noise amplitude $\alpha>0$.
 
 $$
-\operatorname{vec}(\boldsymbol\Sigma)
-=\mathcal P_{\mathbf A}\,\mathcal T_{\beta,\mathbf A}\,\mathbf v_w,
+\boldsymbol\Sigma(\mathbf A,\beta)
+=\eta_\beta\left[(-\mathbf A)^{-\beta}\boldsymbol\Sigma_0
++\boldsymbol\Sigma_0\bigl[(-\mathbf A)^{-\beta}\bigr]^\top\right].
 $$
 
-separating intrinsic dynamical propagation (mean reversion), connectivity-dependent scale-free temporal coloring, and spatial covariance structure. The analysis also extends to region-specific noise exponents.
+The covariance satisfies a Lyapunov equation whose connectivity-dependent forcing is the symmetrized state–noise cross-covariance at zero lag. Vectorizing the solution separates intrinsic neuronal dynamics ($\mathcal P_{\mathbf A}$), temporal noise coloring ($\mathcal T_{\beta,\mathbf A}$), and spatial noise covariance ($\boldsymbol\Sigma_w$). Thus, covariance depends linearly on spatial noise structure, with weights that depend nonlinearly on connectivity and the noise exponent. The results also extend to region-specific exponents, explaining how neuronal dynamics and noise jointly shape covariance at rest.
 
-<img src="figures/spectral_dcm_schematic/spectral_dcm_schematic.png" alt="Figure 1: Generative model in spectral dynamic causal modeling and the forward map from effective connectivity to steady-state covariance." width="100%">
+$$
+\operatorname{vec}\boldsymbol\Sigma
+=\mathcal P_{\mathbf A}\,\mathcal T_{\beta,\mathbf A}\,
+\operatorname{vec}\boldsymbol\Sigma_w.
+$$
+
+<img src="figures/spectral_dcm_schematic/spectral_dcm_schematic.png" alt="Figure 2: Generative model in spectral dynamic causal modeling and the forward map from effective connectivity to steady-state neuronal covariance." width="100%">
 
 ## Repository structure
 
 ```text
 .
 ├── README.md
-├── corr_causation_map_decomposition.tex
-├── corr_causation_map_decomposition.bib
+├── corr_causation_map_decomposition-v2.tex
+├── corr_causation_map_decomposition-v2.bib
 ├── nomenclature.md
+├── .vscode/
+│   └── settings.json
 ├── appendices/
-│   ├── appendix_a_cov_formula_dyad.tex
-│   ├── appendix_b_cov_formula_nbyn_lyapunov.tex
-│   ├── appendix_a_cov_formula_dyad.newpax
-│   ├── appendix_b_cov_formula_nbyn_lyapunov.newpax
-│   ├── bibcites.tex
-│   ├── extract_newpax.tex
-│   └── build/
+│   ├── inline_appendix_A.tex
+│   ├── inline_appendix_B.tex
+│   ├── inline_appendix_C.tex
+│   ├── inline_appendix_D.tex
+│   └── inline_appendix_E.tex
+├── scripts/
+│   ├── build_manuscript.py
+│   ├── inline_appendices.py
+│   └── figures/
+│       ├── spectral_dcm_adoption/
+│       └── spectral_dcm_schematic/
 ├── figures/
+│   ├── spectral_dcm_adoption/
+│   │   ├── figure1_spectral_dcm_adoption.pdf
+│   │   └── figure1_spectral_dcm_adoption.svg
 │   └── spectral_dcm_schematic/
-│       ├── spectral_dcm_schematic.py
 │       ├── spectral_dcm_schematic.pdf
 │       ├── spectral_dcm_schematic.png
-│       ├── make_brain_axial.py
-│       ├── brain_axial.png
-│       └── brain_axial.json
+│       └── brain_axial.png
 └── build/
+    ├── corr_causation_map_decomposition-v2.pdf
+    └── appendix_label_map.tex
 ```
 
 Key files and directories:
 
-- `corr_causation_map_decomposition.tex` is the main manuscript and contains the consolidated References section.
-- `appendices/appendix_a_cov_formula_dyad.tex` derives the two-region covariance formula by reducing the matrix-valued integral to scalar integrals.
-- `appendices/appendix_b_cov_formula_nbyn_lyapunov.tex` treats general networks, derives the Lyapunov and vectorized solutions, and extends them to region-specific noise exponents.
-- `nomenclature.md` is the notation and terminology registry.
-- `appendices/bibcites.tex` supplies the standalone appendices with citation labels from the main manuscript.
-- The `.newpax` files in `appendices/` preserve hyperlinks when the standalone appendix PDFs are embedded in the main manuscript.
-- `build/` and `appendices/build/` contain generated compilation artifacts.
+- `corr_causation_map_decomposition-v2.tex` is the main manuscript. It includes the canonical Appendix A–E sources directly.
+- `corr_causation_map_decomposition-v2.bib` contains references cited in the manuscript and appendices. The manuscript uses `biblatex-apa` and Biber for APA-style references; its `\nocite` command retains appendix citations in the consolidated reference list.
+- `appendices/inline_appendix_A.tex` and `inline_appendix_B.tex` reduce the matrix-valued covariance integral to scalar integrals and evaluate them.
+- `appendices/inline_appendix_C.tex` derives the basis-free covariance, Lyapunov equation, and vectorized solution. `inline_appendix_D.tex` interprets the forcing through state–noise cross-covariance. `inline_appendix_E.tex` treats region-specific noise exponents.
+- `nomenclature.md` records notation and terminology.
+- `scripts/figures/spectral_dcm_adoption/spectral_dcm_papers_2014_2026.xlsx` contains the screened Figure 1 literature records. The other figure scripts and assets are under `scripts/figures/` and `figures/`.
+- `scripts/build_manuscript.py` builds the combined PDF. `scripts/inline_appendices.py` generates the appendix equation-label map from the five inline sources.
+- `build/` holds the combined PDF, the generated label map, and compiler intermediates. The tree shows the main project files; Python caches and compiler logs are omitted.
 
 ## Reproducibility
 
-### Reproducing Figure 1
+### Reproducing Figure 2
 
-The schematic requires Python 3 with NumPy, SciPy, and Matplotlib. From the project root:
+Install NumPy, SciPy, and Matplotlib, then run:
 
 ```bash
-cd figures/spectral_dcm_schematic
-python3 spectral_dcm_schematic.py
+python3 scripts/figures/spectral_dcm_schematic/spectral_dcm_schematic.py
 ```
 
-The script checks that the illustrative connectivity matrix is Hurwitz stable, that the spatial covariance factor is positive definite, and that the frequency integral agrees with the standard Lyapunov solution when $\beta=0$. It writes the manuscript PDF and the README PNG.
+The script writes PDF and PNG versions of the generative-model schematic to `figures/spectral_dcm_schematic/`. It checks that its illustrative $\mathbf A$ is Hurwitz stable, $\boldsymbol\Sigma_w$ is positive definite, and the $\beta=0$ frequency integral agrees with the white-noise Lyapunov solution. It uses the supplied `brain_axial.png` and `brain_axial.json`. To regenerate those assets, install Nilearn and Pillow and run `python3 scripts/figures/spectral_dcm_schematic/make_brain_axial.py` first.
 
 ### Building the manuscript
 
-A recent TeX Live distribution with `latexmk`, LuaLaTeX, `xr-hyper`, `pdfpages`, and `newpax` is required. The appendices are compiled separately and embedded in the main PDF. Build in dependency order from the project root:
+Install Python 3 and a TeX distribution with `latexmk`, Biber, and `biblatex-apa`. From the repository root, run:
 
 ```bash
-latexmk -pdf -interaction=nonstopmode -outdir=build corr_causation_map_decomposition.tex
-
-cd appendices
-latexmk -pdf -interaction=nonstopmode -outdir=build appendix_a_cov_formula_dyad.tex
-latexmk -pdf -interaction=nonstopmode -outdir=build appendix_b_cov_formula_nbyn_lyapunov.tex
-lualatex -interaction=nonstopmode -output-directory=build \
-extract_newpax.tex
-cd ..
-
-latexmk -pdf -interaction=nonstopmode -outdir=build corr_causation_map_decomposition.tex
+python3 scripts/build_manuscript.py
 ```
 
-The final combined manuscript is written to `build/corr_causation_map_decomposition.pdf`. Appendix B depends on Appendix A through `xr-hyper`, and Appendix A refers to equations in the main manuscript, so the order above should be preserved. If bibliography entries or their ordering change, refresh `appendices/bibcites.tex` from the `\bibcite` entries in the main auxiliary file before rebuilding the appendices.
-
-## Data and code availability
-
-No experimental or simulated datasets are analyzed. The figure-generation code and all LaTeX sources needed to reproduce the manuscript are included in this repository.
-
-## License 
-
-Copyright © 2026 Yaohui Ding. All rights reserved.
-
-
+The build script generates `build/appendix_label_map.tex`, compiles the main manuscript with its inline appendices, and writes `build/corr_causation_map_decomposition-v2.pdf`. The VS Code LaTeX Workshop recipe in `.vscode/settings.json` runs the same script. Edit the sources in `appendices/` directly; all five appendices are compiled as part of the main document.

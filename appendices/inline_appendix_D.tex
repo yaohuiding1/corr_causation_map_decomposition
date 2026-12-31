@@ -1,0 +1,169 @@
+% !TEX root = ../corr_causation_map_decomposition-v2.tex
+% Canonical inline Appendix D source for the combined manuscript.
+\Needspace{6\baselineskip}
+\section*{Appendix D: Interpreting the Connectivity-Dependent Forcing Term in the Lyapunov Equation}
+\label{appendix:D}
+\renewcommand{\theequation}{D-\arabic{equation}}
+\renewcommand{\theHequation}{D.\arabic{equation}}
+\setcounter{equation}{0}
+The state equation in \eqref{A-eq:sde} is
+$\dot{\boldsymbol x}(t)=\mathbf A\boldsymbol x(t)+\boldsymbol w(t)$.
+Its Fourier transform therefore gives
+\begin{equation}
+\widehat{\boldsymbol x}(\omega)
+= (i\omega\mathbf I-\mathbf A)^{-1}\widehat{\boldsymbol w}(\omega)
+=\mathbf R(\omega;\mathbf A)\widehat{\boldsymbol w}(\omega).
+\label{D-eq:frequency_state_filter}
+\end{equation}
+Write the stationary solution at lag $\tau$ as
+\begin{equation}
+\boldsymbol x(t+\tau)
+=\int_0^\infty e^{\mathbf A s}\boldsymbol w(t+\tau-s)\,ds.
+\label{D-eq:stationary_solution}
+\end{equation}
+Here $\tau$ is the time lag between the state at $t+\tau$ and the noise at
+$t$.
+For generalized noise, the correlation expressions below are understood as
+distributions, obtained by first applying a smooth, even spectral cutoff
+and then removing it. Let $\mathbf C_{xw}(\tau)=\mathbb E[\boldsymbol x(t+\tau)\boldsymbol w(t)^\top]$
+denote the state--noise cross-correlation, and let
+$\mathbf C_{ww}(\tau)=\mathbb E[\boldsymbol w(t+\tau)\boldsymbol w(t)^\top]$
+denote the noise autocorrelation.
+\begin{equation}
+\begin{aligned}
+\mathbf C_{xw}(\tau)
+&=\mathbb E[\boldsymbol x(t+\tau)\boldsymbol w(t)^\top]\\
+&=\mathbb E\!\left[
+\left(\int_0^\infty e^{\mathbf A s}\boldsymbol w(t+\tau-s)\,ds\right)
+\boldsymbol w(t)^\top\right]\\
+&=\int_0^\infty e^{\mathbf A s}
+\mathbb E[\boldsymbol w(t+\tau-s)\boldsymbol w(t)^\top]\,ds\\
+&=\int_0^\infty e^{\mathbf A s}\mathbf C_{ww}(\tau-s)\,ds.
+\end{aligned}
+\label{D-eq:cross_correlation_convolution}
+\end{equation}
+
+The matrix $e^{\mathbf A s}$ is
+deterministic and can be moved outside the expectation.
+Stationarity makes the noise correlation depend only on the time difference
+$\tau-s$.
+Taking the Fourier transform of $\mathbf C_{xw}(\tau)$ with respect to this
+lag, with $\mathbf S_w$ denoting the Fourier transform of $\mathbf C_{ww}$,
+and setting $u=\tau-s$ in the inner integral gives
+\begin{equation}
+\begin{aligned}
+\mathbf S_{xw}(\omega)
+&:=\int_{\mathbb R}e^{-i\omega\tau}\mathbf C_{xw}(\tau)\,d\tau\\
+&=\int_0^\infty e^{\mathbf A s}
+\left[\int_{\mathbb R}e^{-i\omega\tau}
+\mathbf C_{ww}(\tau-s)\,d\tau\right]ds\\
+&=\int_0^\infty e^{\mathbf A s}
+\left[e^{-i\omega s}\int_{\mathbb R}e^{-i\omega u}
+\mathbf C_{ww}(u)\,du\right]ds\\
+&=\int_0^\infty e^{\mathbf A s}e^{-i\omega s}
+\mathbf S_w(\omega)\,ds\\
+&=\left[\int_0^\infty e^{(\mathbf A-i\omega\mathbf I)s}\,ds\right]
+\mathbf S_w(\omega)\\
+&=\mathbf R(\omega;\mathbf A)\mathbf S_w(\omega).
+\end{aligned}
+\label{D-eq:cross_spectrum_filter}
+\end{equation}
+Define the symmetrically regularized zero-lag state--noise cross-covariance by
+\begin{equation}
+    \boldsymbol{\Sigma}_{xw}
+    :=\lim_{\Omega\to\infty}\frac{1}{2\pi}\int_{-\Omega}^{\Omega}
+    \mathbf R(\omega;\mathbf A)\,\mathbf S_w(\omega)\,d\omega .
+    \label{D-eq:Sigma_xw_definition}
+\end{equation}
+
+Substituting $\mathbf R(\omega;\mathbf A)=(i\omega\mathbf I-\mathbf A)^{-1}$
+and $\mathbf S_w(\omega)=\alpha|\omega|^{-\beta}\boldsymbol\Sigma_w$ yields
+\begin{equation}
+\boldsymbol{\Sigma}_{xw}
+=\lim_{\Omega\to\infty}\frac{\alpha}{2\pi}\int_{-\Omega}^{\Omega}
+|\omega|^{-\beta}(i\omega\mathbf I-\mathbf A)^{-1}\,d\omega\,
+\boldsymbol\Sigma_w.
+\label{D-eq:Sigma_xw_substituted}
+\end{equation}
+Using the diagonalization and resolvent identities in
+Eqs.~\eqref{A-eq:resolvent_similarity}--\eqref{A-eq:R_eig}, we expand the
+inverse in \eqref{D-eq:Sigma_xw_substituted}:
+\begin{equation}
+\begin{aligned}
+(i\omega\mathbf I-\mathbf A)^{-1}
+&=\mathbf P(i\omega\mathbf I-\boldsymbol\Lambda)^{-1}\mathbf P^{-1}\\
+&=\mathbf P(-\boldsymbol\Lambda-i\omega\mathbf I)
+(\omega^2\mathbf I+\boldsymbol\Lambda^2)^{-1}\mathbf P^{-1}\\
+&=\mathbf P(-\boldsymbol\Lambda)
+(\omega^2\mathbf I+\boldsymbol\Lambda^2)^{-1}\mathbf P^{-1}
+-i\omega\mathbf P
+(\omega^2\mathbf I+\boldsymbol\Lambda^2)^{-1}\mathbf P^{-1}.
+\end{aligned}
+\label{D-eq:resolvent_expansion}
+\end{equation}
+The diagonal factors are invertible for real $\omega$ because
+$\operatorname{Re}\lambda_k<0$. Since $\mathbf A$ is real,
+$\mathbf P(\omega^2\mathbf I+\boldsymbol\Lambda^2)^{-1}\mathbf P^{-1}
+=(\omega^2\mathbf I+\mathbf A^2)^{-1}$ is real and even in $\omega$.
+Thus the term proportional to $-i\omega$ in \eqref{D-eq:resolvent_expansion}
+is purely imaginary and odd, so its symmetric integral vanishes:
+\begin{equation}
+\lim_{\Omega\to\infty}\int_{-\Omega}^{\Omega}|\omega|^{-\beta}
+\bigl[-i\omega\mathbf P(\omega^2\mathbf I+\boldsymbol\Lambda^2)^{-1}
+\mathbf P^{-1}\bigr]
+\,d\omega=\mathbf 0.
+\label{D-eq:odd_term_cancellation}
+\end{equation}
+The remaining term is even. Substitution into
+\eqref{D-eq:Sigma_xw_substituted} therefore gives
+\begin{equation}
+\begin{aligned}
+\boldsymbol{\Sigma}_{xw}
+&=\frac{\alpha}{\pi}\mathbf P\left[
+\int_{0}^{\infty}\omega^{-\beta}(-\boldsymbol\Lambda)
+(\omega^2\mathbf I+\boldsymbol\Lambda^2)^{-1}\,d\omega
+\right]\mathbf P^{-1}\boldsymbol{\Sigma}_w\\
+&=\frac{\alpha}{\pi}\mathbf P\operatorname{diag}\!\left(
+\int_0^\infty\omega^{-\beta}
+\frac{-\lambda_k}{\omega^2+\lambda_k^2}\,d\omega
+\right)\mathbf P^{-1}\boldsymbol{\Sigma}_w,
+\qquad k=1,\ldots,n.
+\end{aligned}
+\label{D-eq:Sigma_xw_reduced}
+\end{equation}
+For each eigenvalue
+$\lambda_k$ with $\operatorname{Re}\lambda_k<0$,
+the scalar identity \eqref{B-eq:D_elem} applies by the analytic continuation
+proved in \hyperref[B-sec:analytic_continuation]{Appendix~B}.
+\begin{equation}
+\int_{0}^{\infty}\omega^{-\beta}
+\frac{-\lambda_k}{\omega^2+\lambda_k^2}\,d\omega
+=\frac{\pi}{2\cos(\pi\beta/2)}(-\lambda_k)^{-\beta}.
+\label{D-eq:Sigma_xw_scalar}
+\end{equation}
+Therefore, with $\eta_\beta=\alpha/[2\cos(\pi\beta/2)]$,
+\begin{equation}
+\begin{aligned}
+\boldsymbol{\Sigma}_{xw}
+&=\frac{\alpha}{\pi}\mathbf P\operatorname{diag}\!\left(
+\frac{\pi}{2\cos(\pi\beta/2)}(-\lambda_k)^{-\beta}
+\right)\mathbf P^{-1}\boldsymbol{\Sigma}_w\\
+&=\frac{\alpha}{2\cos(\pi\beta/2)}\mathbf P
+\operatorname{diag}\!\left((-\lambda_k)^{-\beta}\right)
+\mathbf P^{-1}\boldsymbol{\Sigma}_w\\
+&=\frac{\alpha}{2\cos(\pi\beta/2)}\mathbf P
+(-\boldsymbol\Lambda)^{-\beta}\mathbf P^{-1}\boldsymbol{\Sigma}_w\\
+&=\eta_\beta(-\mathbf A)^{-\beta}\boldsymbol{\Sigma}_w .
+\end{aligned}
+    \label{D-eq:Sigma_xw_closed}
+\end{equation}
+With this identification, the Lyapunov equation
+\eqref{C-eq:lyap_colored_Sw} becomes
+\begin{equation}
+\boxed{
+    \mathbf A\boldsymbol{\Sigma}(\mathbf A,\beta)
+    +\boldsymbol{\Sigma}(\mathbf A,\beta)\mathbf A^\top
+    +\boldsymbol{\Sigma}_{xw}+\boldsymbol{\Sigma}_{xw}^{\top}
+    =\mathbf 0 .}
+    \label{D-eq:lyap_cross_covariance}
+\end{equation}
