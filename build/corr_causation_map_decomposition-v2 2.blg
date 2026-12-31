@@ -1,0 +1,21 @@
+[0] Config.pm:328> INFO - This is Biber 2.21
+[0] Config.pm:331> INFO - Logfile is '/private/var/folders/4b/mc1qskq11t9bkp7tb4cm7gjc0000gn/T/manuscript-final-0eh2ik17/corr_causation_map_decomposition-v2.blg'
+[34] biber-darwin:342> INFO - === Thu Dec 31, 2026, 22:00:18
+[43] Biber.pm:421> INFO - Reading '/private/var/folders/4b/mc1qskq11t9bkp7tb4cm7gjc0000gn/T/manuscript-final-0eh2ik17/corr_causation_map_decomposition-v2.bcf'
+[98] Biber.pm:1002> INFO - Found 14 citekeys in bib section 0
+[109] Biber.pm:4487> INFO - Processing section 0
+[114] Biber.pm:4678> INFO - Looking for bibtex file 'corr_causation_map_decomposition-v2.bib' for section 0
+[115] bibtex.pm:1713> INFO - LaTeX decoding ...
+[122] bibtex.pm:1519> INFO - Found BibTeX data source 'corr_causation_map_decomposition-v2.bib'
+[207] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[207] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[207] Biber.pm:4307> INFO - Sorting list 'apa/apasortcite//global/global/global' of type 'entry' with template 'apa' and locale 'en-US'
+[207] Biber.pm:4313> INFO - No sort tailoring available for locale 'en-US'
+[228] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[228] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[228] Biber.pm:4307> INFO - Sorting list 'apa/global//global/global/global' of type 'entry' with template 'apa' and locale 'en-US'
+[228] Biber.pm:4313> INFO - No sort tailoring available for locale 'en-US'
+[236] bbl.pm:676> INFO - Writing '/private/var/folders/4b/mc1qskq11t9bkp7tb4cm7gjc0000gn/T/manuscript-final-0eh2ik17/corr_causation_map_decomposition-v2.bbl' with encoding 'UTF-8'
+[246] bbl.pm:779> INFO - Output to /private/var/folders/4b/mc1qskq11t9bkp7tb4cm7gjc0000gn/T/manuscript-final-0eh2ik17/corr_causation_map_decomposition-v2.bbl
+[246] Biber.pm:132> WARN - I didn't find a database entry for 'Gershenfeld2000' (section 0)
+[246] Biber.pm:134> INFO - WARNINGS: 1

@@ -1,0 +1,149 @@
+% !TEX root = ../corr_causation_map_decomposition-v2.tex
+% Canonical inline Appendix A source for the combined manuscript.
+\Needspace{6\baselineskip}
+\section*{Appendix A: Reducing the Matrix-Valued Integral to Scalar Integrals}
+\label{appendix:A}
+\renewcommand{\theequation}{A-\arabic{equation}}
+\renewcommand{\theHequation}{A.\arabic{equation}}
+\setcounter{equation}{0}
+% =====================================================================
+
+Let $\mathbf A\in\mathbb R^{n\times n}$ be a Hurwitz-stable matrix and consider
+\begin{equation}
+    \dot{\boldsymbol x}(t)=\mathbf A\boldsymbol x (t)+\boldsymbol w (t),
+    \qquad
+    \mathbf S_w(\omega)=\alpha|\omega|^{-\beta}\boldsymbol{\Sigma}_w,
+    \label{A-eq:sde}
+\end{equation}
+where $\alpha>0$, $-1<\beta<1$, and
+$\boldsymbol{\Sigma}_w=\boldsymbol{\Sigma}_w^\top\succeq0$. The neuronal covariance is defined by the matrix-valued integral in the frequency domain in Methods, Eq.~\eqref{eq:intro_sigma}, where $\mathbf R(\omega;\mathbf A)=(i\omega\mathbf I-\mathbf A)^{-1}$ is the resolvent.
+\begin{equation}
+    \boldsymbol{\Sigma}(\mathbf{A},\beta)=\frac{\alpha}{2\pi}\int_{-\infty}^{\infty}|\omega|^{-\beta}\,
+    \mathbf{R}(\omega;\mathbf{A})\,\boldsymbol{\Sigma}_w\,\mathbf{R}(\omega;\mathbf{A})^{\dagger}\,d\omega ,
+    \label{A-eq:Sigma_Sw}
+\end{equation}
+\textbf{Matrix diagonalization.} Assume now that $\mathbf{A}$ is diagonalizable, with
+$\mathbf{A}=\mathbf{P}\boldsymbol{\Lambda}\mathbf{P}^{-1}$ and
+$\boldsymbol{\Lambda}=\operatorname{diag}(\lambda_1,\dots,\lambda_n)$, where $\operatorname{Re}\lambda_k<0$ for every $k$.
+Then, we have
+\begin{equation}
+    i\omega\mathbf{I}-\mathbf{A}=\mathbf{P}\,(i\omega\mathbf{I})\,\mathbf{P}^{-1}-\mathbf{P}\boldsymbol{\Lambda}\mathbf{P}^{-1}
+    =\mathbf{P}\,(i\omega\mathbf{I}-\boldsymbol{\Lambda})\,\mathbf{P}^{-1},
+    \label{A-eq:resolvent_similarity}
+\end{equation}
+and
+\begin{equation}
+    \mathbf{R}(\omega;\mathbf{A})=(i\omega\mathbf{I}-\mathbf{A})^{-1}
+    =\mathbf{P}\,(i\omega\mathbf{I}-\boldsymbol{\Lambda})^{-1}\mathbf{P}^{-1}
+    =\mathbf{P}\,\RL(\omega)\,\mathbf{P}^{-1},
+    \label{A-eq:R_eig}
+\end{equation}
+Taking the conjugate transpose of \eqref{A-eq:R_eig}, we get
+\begin{equation}
+    \mathbf{R}^{\dagger}(\omega;\mathbf A)=\bigl(\mathbf{P}\,\RL(\omega)\,\mathbf{P}^{-1}\bigr)^{\dagger}
+    =(\mathbf{P}^{-1})^{\dagger}\,\RL^{\dagger}(\omega)\,\mathbf{P}^{\dagger}
+    =\mathbf{P}^{-\dagger}\,\RL^{\dagger}(\omega)\,\mathbf{P}^{\dagger}.
+    \label{A-eq:Rdag_eig}
+\end{equation}
+Substituting \eqref{A-eq:R_eig} and \eqref{A-eq:Rdag_eig} into the integrand of \eqref{A-eq:Sigma_Sw}, we get
+\begin{equation}
+    \mathbf{R}\boldsymbol{\Sigma}_w\mathbf{R}^{\dagger}
+    =\bigl(\mathbf{P}\,\RL\,\mathbf{P}^{-1}\bigr)\,\boldsymbol{\Sigma}_w\,\bigl(\mathbf{P}^{-\dagger}\,\RL^{\dagger}\,\mathbf{P}^{\dagger}\bigr)
+    =\mathbf{P}\,\RL\,\left(\mathbf{P}^{-1}\,\boldsymbol{\Sigma}_w\,\mathbf{P}^{-\dagger}\right)\,\RL^{\dagger}\,\mathbf{P}^{\dagger} .
+    \label{A-eq:RRdag_eig}
+\end{equation}
+where, $\mathbf R(\omega;\mathbf A)$, $\mathbf R^{\dagger}(\omega;\mathbf A)$, $\RL(\omega)$, and $\RL^{\dagger}(\omega)$ all depend on $\omega$, but we omit it from the notation for brevity.
+Substituting \eqref{A-eq:RRdag_eig} into \eqref{A-eq:Sigma_Sw}, we get
+\begin{equation}
+\begin{aligned}
+    \boldsymbol{\Sigma}(\mathbf A,\beta)
+    &=\frac{\alpha}{2\pi}\int_{-\infty}^{\infty}|\omega|^{-\beta}
+    \mathbf P\,\RL\,\mathbf P^{-1}\boldsymbol{\Sigma}_w\mathbf P^{-\dagger}\,\RL^\dagger\,\mathbf P^\dagger\,d\omega\\
+    &=\frac{\alpha}{2\pi}\,\mathbf P\left[
+    \int_{-\infty}^{\infty}|\omega|^{-\beta}
+    \RL\,\mathbf M_w\,\RL^\dagger\,d\omega\right]\mathbf P^\dagger.
+\end{aligned}
+\label{A-eq:Sigma_pull_P}
+\end{equation}
+where $\mathbf M_w=\mathbf{P}^{-1}\,\boldsymbol{\Sigma}_w\,\mathbf{P}^{-\dagger}$. Let us define
+\begin{equation}
+    \mathbf r:=\bigl((i\omega-\lambda_1)^{-1},\ldots,(i\omega-\lambda_n)^{-1}\bigr)^\top.
+    \label{A-eq:resolvent_vector}
+\end{equation}
+Then, we have
+\begin{equation}
+    \RL=\operatorname{diag}(\mathbf r),
+    \qquad
+    \RL^\dagger=\operatorname{diag}(\overline{\mathbf r}).
+    \label{A-eq:diagonal_resolvents_vector}
+\end{equation}
+\textbf{Hadamard product.} Using the standard Hadamard product identity, for diagonal matrices we have
+\begin{equation}
+    \operatorname{diag}(\mathbf d)\mathbf M_w\operatorname{diag}(\mathbf e)
+    =\mathbf M_w\circ(\mathbf d\mathbf e^\top).
+    \label{A-eq:diagonal_hadamard_identity}
+\end{equation}
+Applying \eqref{A-eq:diagonal_hadamard_identity} to $\RL\mathbf M_w\RL^\dagger$ yields
+\begin{equation}
+\begin{aligned}
+    \RL\mathbf M_w\RL^\dagger
+    &=\operatorname{diag}(\mathbf r)\,\mathbf M_w\,\operatorname{diag}(\overline{\mathbf r})
+    =\mathbf M_w\circ(\mathbf r\,\overline{\mathbf r}^{\,\top})
+    =\mathbf M_w\circ(\mathbf r\mathbf r^\dagger),\\
+\end{aligned}
+    \label{A-eq:RRdag_hadamard}
+\end{equation}
+Substituting \eqref{A-eq:RRdag_hadamard} into \eqref{A-eq:Sigma_pull_P}, we get
+\begin{equation}
+    \boldsymbol{\Sigma}(\mathbf A,\beta)
+    =\frac{\alpha}{2\pi}\,\mathbf P\left[
+    \mathbf M_w\circ\int_{-\infty}^{\infty}|\omega|^{-\beta}
+    \mathbf r\mathbf r^\dagger\,d\omega\right]\mathbf P^\dagger
+    =\frac{\alpha}{2\pi}\,\mathbf P(\mathbf M_w\circ\mathbf Q)\mathbf P^\dagger.
+\label{A-eq:Sigma_hadamard}
+\end{equation}
+where we define
+\begin{equation}
+\begin{aligned}
+\mathbf{Q}&:=\int_{-\infty}^{\infty}|\omega|^{-\beta}\,\mathbf r\mathbf r^\dagger\,d\omega
+=[q_{kl}]_{k,l=1}^n,\\
+q_{kl}&=\int_{-\infty}^{\infty}|\omega|^{-\beta}\frac{1}{(i\omega-\lambda_k)(-i\omega-\bar\lambda_l)}\,d\omega.
+\end{aligned}
+\label{A-eq:Q_def}
+\end{equation}
+% =====================================================================
+
+% =====================================================================
+
+\textbf{Partial fraction.} Set $\lambda:=\lambda_k$ and $\mu:=\bar\lambda_l$. Both have negative real part. For real $\omega$, neither factor $-i\omega-\lambda$ nor $i\omega-\mu$ can vanish, so their product is nonzero. Explicitly,
+\begin{equation}
+    (-i\omega-\lambda)(i\omega-\mu)
+    =\omega^2+\lambda\mu+i\omega(\mu-\lambda)\neq0.
+    \label{A-eq:rationalizing_factor}
+\end{equation}
+Multiplying the numerator and denominator of the integrand of $q_{kl}$ in \eqref{A-eq:Q_def} by $(-i\omega-\lambda)(i\omega-\mu)$ gives
+\begin{equation}
+    \frac{1}{(i\omega-\lambda)(-i\omega-\mu)}
+    =\frac{(-i\omega-\lambda)(i\omega-\mu)}{(\omega^2+\lambda^2)(\omega^2+\mu^2)}
+    =\frac{\omega^2+\lambda\mu+i\omega(\mu-\lambda)}{(\omega^2+\lambda^2)(\omega^2+\mu^2)},
+    \label{A-eq:q_rational}
+\end{equation}
+The term $i\omega(\mu-\lambda)$ is odd in $\omega$. When $\lambda=\mu$ (that is, $\lambda_k$ and $\lambda_l$ are conjugate eigenvalues), it vanishes.
+Either way, the odd term $|\omega|^{-\beta}i\omega(\mu-\lambda)/\bigl[(\omega^2+\lambda^2)(\omega^2+\mu^2)\bigr]$ integrates to zero. Therefore, we have
+\begin{equation}
+    q_{kl}=\int_{-\infty}^{\infty}|\omega|^{-\beta}\frac{\omega^2+\lambda\mu}
+    {(\omega^2+\lambda^2)(\omega^2+\mu^2)}\,d\omega.
+    \label{A-eq:q_reduced}
+\end{equation}
+The integrand in Eq.~\eqref{A-eq:q_reduced} can be further decomposed as follows, since $\operatorname{Re}(\lambda+\mu)<0$ implies $\lambda+\mu\neq0$.
+\begin{equation}
+    \frac{\omega^2+\lambda\mu}{(\omega^2+\lambda^2)(\omega^2+\mu^2)}
+    =\frac{1}{\lambda+\mu}\Bigl[\frac{\lambda}{\omega^2+\lambda^2}+\frac{\mu}{\omega^2+\mu^2}\Bigr],
+    \label{A-eq:pf_general}
+\end{equation}
+\textbf{Scalar integrals.} Substituting this identity into \eqref{A-eq:q_reduced} gives
+\begin{equation}
+    \boxed{q_{kl}=\frac{1}{\lambda+\mu}\Bigl[\lambda I_\beta(\lambda)+\mu I_\beta(\mu)\Bigr],\qquad
+    I_\beta(c):=\int_{\mathbb R}\frac{|\omega|^{-\beta}}{\omega^2+c^2}\,d\omega}
+    \label{A-eq:q_two_integrals}
+\end{equation}

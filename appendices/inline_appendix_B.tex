@@ -1,0 +1,99 @@
+% !TEX root = ../corr_causation_map_decomposition-v2.tex
+% Canonical inline Appendix B source for the combined manuscript.
+\Needspace{6\baselineskip}
+\section*{Appendix B: Evaluating the Scalar Integrals}
+\label{appendix:B}
+\renewcommand{\theequation}{B-\arabic{equation}}
+\renewcommand{\theHequation}{B.\arabic{equation}}
+\setcounter{equation}{0}
+Since the integrand $|\omega|^{-\beta}/(c^2+\omega^2)$ in Eq.~\eqref{A-eq:q_two_integrals} is even, its integral over $\R$ is twice the integral
+over $\omega>0$:
+\begin{equation}
+    \int_{-\infty}^{\infty}\frac{|\omega|^{-\beta}}{c^2+\omega^2}\,d\omega
+    =2\int_0^{\infty}\frac{\omega^{-\beta}}{c^2+\omega^2}\,d\omega.
+    \label{B-eq:D_even}
+\end{equation}
+\textbf{Change of variables.} Let $c<0$ be real and $-1<\beta<1$.
+With $\omega=(-c)\xi$, we have $d\omega=(-c)\,d\xi$, $\omega^{-\beta}=(-c)^{-\beta}\xi^{-\beta}$, and $c^2+\omega^2=(-c)^2(1+\xi^2)$. Substituting these expressions into the second half of Eq.~\eqref{B-eq:D_even} gives
+\begin{equation}
+\begin{aligned}
+    2\int_0^\infty\frac{\omega^{-\beta}}{c^2+\omega^2}\,d\omega
+    &=2\int_0^\infty\frac{(-c)^{-\beta}\xi^{-\beta}}{(-c)^2(1+\xi^2)}(-c)\,d\xi\\
+    &=2(-c)^{-1-\beta}\int_0^\infty\frac{\xi^{-\beta}}{1+\xi^2}\,d\xi.
+\end{aligned}
+    \label{B-eq:D_elem_sub}
+\end{equation}
+Let $\xi^2=t$, we have $\xi^{-\beta}=t^{-\beta/2}$ and $d\xi=\frac12t^{-1/2}\,dt$. Therefore,
+\begin{equation}
+\begin{aligned}
+    2(-c)^{-1-\beta}\int_0^\infty\frac{\xi^{-\beta}}{1+\xi^2}\,d\xi
+    &=2(-c)^{-1-\beta}\int_0^\infty\frac{t^{-\beta/2}}{1+t}\cdot\frac12\,t^{-1/2}\,dt\\
+    &=(-c)^{-1-\beta}\int_0^\infty t^{-\beta/2-1/2}\,(1+t)^{-1}\,dt\\
+    &=(-c)^{-1-\beta}\int_0^\infty t^{\frac{1-\beta}{2}-1}(1+t)^{-1}\,dt.
+\end{aligned}
+    \label{B-eq:D_elem_beta}
+\end{equation}
+Let us define,
+\[
+    p=\frac{1-\beta}{2},\qquad q=\frac{1+\beta}{2},\qquad u=\frac{t}{1+t}.
+\]
+Then $u\in[0,1)$ as $t$ ranges over $[0,\infty)$, and $t=u/(1-u)$ with $dt=(1-u)^{-2}\,du$. Since $p+q=1$, the integral transforms as
+\begin{equation}
+\begin{aligned}
+    \int_0^\infty t^{\frac{1-\beta}{2}-1}(1+t)^{-1}\,dt
+    &=\int_0^1 \left(\frac{u}{1-u}\right)^{p-1}(1-u)(1-u)^{-2}\,du\\
+    &=\int_0^1 u^{p-1}(1-u)^{q-1}\,du.
+\end{aligned}
+    \label{B-eq:D_beta_std}
+\end{equation}
+\textbf{Euler's beta integral.} The integral in \eqref{B-eq:D_beta_std} is Euler's beta integral \textcolor{blue}{\citep[Ch.~6, Ex.~7(a), p.~175]{SteinShakarchi2003}}, which evaluates to
+\begin{equation}
+    \int_0^1 u^{p-1}(1-u)^{q-1}\,du
+    =\frac{\Gamma(p)\,\Gamma(q)}{\Gamma(p+q)},\qquad p,q>0.
+    \label{B-eq:D_betaint}
+\end{equation}
+Here $p,q>0$ because $-1<\beta<1$, and $\Gamma(p+q)=\Gamma(1)=1$.
+Therefore,
+\begin{equation}
+    \int_0^\infty t^{\frac{1-\beta}{2}-1}(1+t)^{-1}\,dt
+    =\int_0^1 u^{p-1}(1-u)^{q-1}\,du
+    =\Gamma\!\left(\tfrac{1-\beta}{2}\right)\Gamma\!\left(\tfrac{1+\beta}{2}\right).
+    \label{B-eq:D_elem_gamma}
+\end{equation}
+Equation \eqref{B-eq:D_elem_gamma} can be simplified further with the reflection formula \textcolor{blue}{\citep[Ch.~6, Thm.~1.4, Eq.~(4), p.~164]{SteinShakarchi2003}}
+\begin{equation}
+    \Gamma(\zeta)\,\Gamma(1-\zeta)=\frac{\pi}{\sin(\pi\zeta)}.
+    \label{B-eq:D_reflection}
+\end{equation}
+Let $\zeta=(1-\beta)/2$, hence $1-\zeta=(1+\beta)/2$. Then
+\begin{equation}
+    \Gamma\!\left(\tfrac{1-\beta}{2}\right)\Gamma\!\left(\tfrac{1+\beta}{2}\right)
+    =\frac{\pi}{\sin\!\left(\pi\tfrac{1-\beta}{2}\right)}
+    =\frac{\pi}{\sin(\pi/2-\pi\beta/2)}
+    =\frac{\pi}{\cos(\pi\beta/2)}.
+    \label{B-eq:D_gamma_cos}
+\end{equation}
+Substituting \eqref{B-eq:D_gamma_cos} into \eqref{B-eq:D_elem_gamma}, and then into \eqref{B-eq:D_elem_beta} (derived from \eqref{B-eq:D_even}), the integral defined in \eqref{B-eq:D_even} is evaluated to be
+\begin{equation}
+    I_\beta(c):=\int_{-\infty}^{\infty}\frac{|\omega|^{-\beta}}{c^2+\omega^2}\,d\omega
+    =(-c)^{-1-\beta}\,\frac{\pi}{\cos(\pi\beta/2)}
+    =\frac{\pi\,(-c)^{-1-\beta}}{\cos(\pi\beta/2)}.
+    \label{B-eq:D_elem}
+\end{equation}
+
+For real $\lambda,\mu<0$, substituting \eqref{B-eq:D_elem} into \eqref{A-eq:q_two_integrals} gives the following result. The analytic-continuation argument below extends it to complex $\lambda,\mu$ with negative real parts:
+\begin{equation}
+\boxed{\begin{aligned}
+q_{kl}
+&=\frac{1}{\lambda+\mu}\bigl[\lambda I_\beta(\lambda)+\mu I_\beta(\mu)\bigr]\\
+&=\frac{\pi\bigl[\lambda(-\lambda)^{-1-\beta}+\mu(-\mu)^{-1-\beta}\bigr]}
+{(\lambda+\mu)\cos(\pi\beta/2)}\\
+&=\frac{\pi}{\cos(\pi\beta/2)}\left[
+\frac{(-\lambda)^{-\beta}}{-(\lambda+\mu)}
++\frac{(-\mu)^{-\beta}}{-(\lambda+\mu)}\right].
+\end{aligned}}
+    \label{B-eq:q_closed}
+\end{equation}
+\noindent\phantomsection\label{B-sec:analytic_continuation}%
+\textbf{Analytic continuation.} Let $\mathcal H=\{c\in\mathbb C:\re c<0\}$. The left-hand side of \eqref{B-eq:D_elem}, $I_\beta(c)$, is holomorphic on $\mathcal H$: for each compact $\mathcal K\subset\mathcal H$, some $m_{\mathcal K}>0$ satisfies $|c^2+\omega^2|\ge m_{\mathcal K}(1+\omega^2)$ for all $c\in\mathcal K$ and $\omega\in\mathbb R$. Hence the integrand is bounded by $m_{\mathcal K}^{-1}|\omega|^{-\beta}/(1+\omega^2)$, an integrable function for $-1<\beta<1$. The integrals truncated to $\varepsilon\le |\omega|\le R$ are holomorphic in $c$ and converge uniformly on compact subsets of $\mathcal H$ as $\varepsilon\downarrow0$ and $R\to\infty$. Holomorphy of the truncated integrals and their locally uniform limit follow from \textcolor{blue}{\citep[Ch.~2, Thms.~5.2 and 5.4]{SteinShakarchi2003}}. The right-hand side of \eqref{B-eq:D_elem} is also holomorphic on $\mathcal H$, since $-c$ lies in the right half-plane and the principal power is holomorphic there. The two sides agree for real $c<0$ by the calculation above. The identity theorem \textcolor{blue}{\citep[Ch.~2, Thm.~4.8, p.~52]{SteinShakarchi2003}} then gives equality throughout $\mathcal H$. Applying this identity to $c=\lambda$ and $c=\mu$ establishes \eqref{B-eq:q_closed} for the complex eigenvalues in Appendix~A.
+% =====================================================================

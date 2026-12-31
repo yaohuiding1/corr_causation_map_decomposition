@@ -1,0 +1,291 @@
+% !TEX root = ../corr_causation_map_decomposition-v2.tex
+% Canonical inline Appendix C source for the combined manuscript.
+\Needspace{6\baselineskip}
+\section*{Appendix C: Steady State Covariance Satisfies A Lyapunov Equation}
+\label{appendix:C}
+\renewcommand{\theequation}{C-\arabic{equation}}
+\renewcommand{\theHequation}{C.\arabic{equation}}
+\setcounter{equation}{0}
+\textbf{Covariance formula.} Inserting \eqref{B-eq:q_closed} directly into
+\eqref{A-eq:Sigma_hadamard} yields a closed-form formula for the steady state covariance,
+\begin{equation}
+\boldsymbol\Sigma(\mathbf A,\beta)
+=\eta_\beta\,\mathbf P\left\{
+\mathbf M_w\circ\left[
+\frac{(-\lambda_k)^{-\beta}}{-(\lambda_k+\bar\lambda_l)}
++\frac{(-\bar\lambda_l)^{-\beta}}{-(\lambda_k+\bar\lambda_l)}
+\right]_{k,l=1}^n\right\}\mathbf P^\dagger.
+    \label{C-eq:Sigma_closed_Sw}
+\end{equation}
+where $\eta_\beta=\alpha/[2\cos(\pi\beta/2)]$.
+Let us define,
+\begin{equation}
+    \mathbf H:=[H_{kl}]_{k,l=1}^n,\qquad
+    H_{kl}:=[-(\lambda_k+\bar\lambda_l)]^{-1},
+    \label{C-eq:H_definition}
+\end{equation}
+and
+\begin{equation}
+    \mathbf D_\beta:=(-\boldsymbol\Lambda)^{-\beta},\qquad
+    \mathbf D_0=\mathbf I.
+    \label{C-eq:D_beta_definition}
+\end{equation}
+The formula in \eqref{C-eq:Sigma_closed_Sw} can thus be written equivalently as
+\begin{equation}
+    \boldsymbol\Sigma(\mathbf A,\beta)
+    =\eta_\beta\,\mathbf P\bigl\{
+    \mathbf M_w\circ(\mathbf D_\beta\mathbf H
+    +\mathbf H\mathbf D_\beta^\dagger)\bigr\}\mathbf P^\dagger.
+    \label{C-eq:Sigma_H_D_form}
+\end{equation}
+At $\alpha=1$ and $\beta=0$, we have $\eta_0=1/2$ and
+\begin{equation}
+\begin{aligned}
+\boldsymbol\Sigma(\mathbf A,0)
+&=\frac{1}{2}\,\mathbf P\left\{\mathbf M_w\circ\left[
+\frac{1}{-(\lambda_k+\bar\lambda_l)}
++\frac{1}{-(\lambda_k+\bar\lambda_l)}
+\right]_{k,l=1}^n\right\}\mathbf P^\dagger\\
+&=\mathbf P(\mathbf M_w\circ\mathbf H)\mathbf P^\dagger.
+\end{aligned}
+    \label{C-eq:Sigma_white_covariance}
+\end{equation}
+We now use the following identities of Hadamard products involving diagonal
+matrices to further simplify
+\eqref{C-eq:Sigma_H_D_form}. For a diagonal matrix $\mathbf D$, we have
+\begin{equation}
+    \mathbf M\circ(\mathbf D\mathbf H)
+    =\mathbf D(\mathbf M\circ\mathbf H),\qquad
+    \mathbf M\circ(\mathbf H\mathbf D^\dagger)
+    =(\mathbf M\circ\mathbf H)\mathbf D^\dagger.
+    \label{C-eq:diagonal_hadamard_multiplication}
+\end{equation}
+Since $\mathbf A=\mathbf P\boldsymbol\Lambda\mathbf P^{-1}$ is real,
+\begin{equation}
+(-\mathbf A)^{-\beta}
+ =\mathbf P\mathbf D_\beta\mathbf P^{-1},\qquad
+[(-\mathbf A)^{-\beta}]^\top
+ =\mathbf P^{-\dagger}\mathbf D_\beta^\dagger\mathbf P^\dagger.
+\label{C-eq:A_matrix_power_eigenbasis}
+\end{equation}
+Therefore,
+\begin{equation}
+\begin{aligned}
+\boldsymbol\Sigma(\mathbf A,\beta)
+&=\eta_\beta\,\mathbf P\bigl\{
+   \mathbf M_w\circ(\mathbf D_\beta\mathbf H
+   +\mathbf H\mathbf D_\beta^\dagger)\bigr\}\mathbf P^\dagger\\
+&=\eta_\beta\Bigl\{
+   \mathbf P[\mathbf M_w\circ(\mathbf D_\beta\mathbf H)]\mathbf P^\dagger
+   +\mathbf P[\mathbf M_w\circ(\mathbf H\mathbf D_\beta^\dagger)]
+   \mathbf P^\dagger\Bigr\}\\
+&=\eta_\beta\Bigl\{
+   \mathbf P\mathbf D_\beta(\mathbf M_w\circ\mathbf H)\mathbf P^\dagger
+   +\mathbf P(\mathbf M_w\circ\mathbf H)\mathbf D_\beta^\dagger
+   \mathbf P^\dagger\Bigr\}\\
+&=\eta_\beta\Bigl\{
+   \mathbf P\mathbf D_\beta(\mathbf P^{-1}\mathbf P)
+   (\mathbf M_w\circ\mathbf H)\mathbf P^\dagger
+   +\mathbf P(\mathbf M_w\circ\mathbf H)
+   (\mathbf P^\dagger\mathbf P^{-\dagger})
+   \mathbf D_\beta^\dagger\mathbf P^\dagger\Bigr\}\\
+&=\eta_\beta\Bigl\{
+   (\mathbf P\mathbf D_\beta\mathbf P^{-1})
+   \mathbf P(\mathbf M_w\circ\mathbf H)\mathbf P^\dagger
+   +\mathbf P(\mathbf M_w\circ\mathbf H)\mathbf P^\dagger
+   (\mathbf P^{-\dagger}\mathbf D_\beta^\dagger\mathbf P^\dagger)
+   \Bigr\}\\
+&=\eta_\beta\bigl\{(-\mathbf A)^{-\beta}\boldsymbol\Sigma(\mathbf A,0)
+   +\boldsymbol\Sigma(\mathbf A,0)[(-\mathbf A)^{-\beta}]^\top\bigr\}.
+\end{aligned}
+\label{C-eq:Sigma_basisfree_intermediate}
+\end{equation}
+\Needspace{16\baselineskip}
+\textbf{Lyapunov operator.} We can show that $\boldsymbol\Sigma(\mathbf A,0)$ is the unique solution to
+the Lyapunov equation associated with the unit-amplitude ($\alpha=1$)
+white-noise ($\beta=0$) scenario for \eqref{A-eq:sde}.
+Let $\mathbf 1$ denote the $n$-vector of ones. Then
+\begin{equation}
+\begin{aligned}
+\mathbf A\boldsymbol\Sigma(\mathbf A,0)
+ +\boldsymbol\Sigma(\mathbf A,0)\mathbf A^\top
+&=\mathbf A\mathbf P(\mathbf M_w\circ\mathbf H)\mathbf P^\dagger
+  +\mathbf P(\mathbf M_w\circ\mathbf H)\mathbf P^\dagger\mathbf A^\top\\
+&=(\mathbf P\boldsymbol\Lambda\mathbf P^{-1})
+  \mathbf P(\mathbf M_w\circ\mathbf H)\mathbf P^\dagger
+  +\mathbf P(\mathbf M_w\circ\mathbf H)\mathbf P^\dagger
+  (\mathbf P^{-\dagger}\bar{\boldsymbol\Lambda}\mathbf P^\dagger)\\
+&=\mathbf P\bigl[\boldsymbol\Lambda(\mathbf M_w\circ\mathbf H)
+  +(\mathbf M_w\circ\mathbf H)\bar{\boldsymbol\Lambda}\bigr]\mathbf P^\dagger\\
+&=\mathbf P\bigl\{[\mathbf M_w\circ(\boldsymbol\Lambda\mathbf H)]
+  +[\mathbf M_w\circ(\mathbf H\bar{\boldsymbol\Lambda})]\bigr\}
+  \mathbf P^\dagger\\
+&=\mathbf P\bigl\{\mathbf M_w\circ
+   (\boldsymbol\Lambda\mathbf H
+   +\mathbf H\bar{\boldsymbol\Lambda})\bigr\}\mathbf P^\dagger\\
+&=\mathbf P\bigl\{\mathbf M_w\circ
+   (-\mathbf 1\mathbf 1^\top)\bigr\}\mathbf P^\dagger\\
+&=\mathbf P(-\mathbf M_w)\mathbf P^\dagger
+  =-\mathbf P(\mathbf P^{-1}\boldsymbol\Sigma_w\mathbf P^{-\dagger})
+   \mathbf P^\dagger
+  =-\boldsymbol\Sigma_w.
+\end{aligned}
+\label{C-eq:Sigma_white_noise}
+\end{equation}
+The fourth line reverses the diagonal Hadamard identities in
+\eqref{C-eq:diagonal_hadamard_multiplication}. The sixth uses
+$(\lambda_k+\bar\lambda_l)H_{kl}=-1$,
+so $\boldsymbol\Lambda\mathbf H+\mathbf H\bar{\boldsymbol\Lambda}
+=-\mathbf 1\mathbf 1^\top$.
+Because $\mathbf A$ is Hurwitz stable, the Lyapunov solution
+$\boldsymbol\Sigma(\mathbf A,0)$ is unique. It is positive semidefinite when
+$\boldsymbol\Sigma_w\succeq\mathbf 0$ and positive definite when
+$\boldsymbol\Sigma_w\succ\mathbf 0$. Therefore, for $\alpha>0$ and $-1<\beta<1$, we have
+\begin{equation}
+\boxed{\boldsymbol\Sigma(\mathbf A,\beta)
+=\eta_\beta\Bigl[
+(-\mathbf A)^{-\beta}\boldsymbol\Sigma(\mathbf A,0)
++\boldsymbol\Sigma(\mathbf A,0)[(-\mathbf A)^{-\beta}]^\top\Bigr]},
+\label{C-eq:Sigma_basisfree}
+\end{equation}
+where $\boldsymbol\Sigma(\mathbf A,0)$ is the unique solution to
+\begin{equation}
+\boxed{\mathbf A\boldsymbol\Sigma(\mathbf A,0)
++\boldsymbol\Sigma(\mathbf A,0)\mathbf A^\top
++\boldsymbol\Sigma_w=\mathbf 0}.
+\label{C-eq:Sigma_white_noise_balance}
+\end{equation}
+
+\textbf{The covariance formula satisfies a Lyapunov equation.}
+Set $\mathbf B:=(-\mathbf A)^{-\beta}$ and
+$\boldsymbol\Sigma_0:=\boldsymbol\Sigma(\mathbf A,0)$. The principal
+matrix power $\mathbf B$ is real for real Hurwitz-stable $\mathbf A$.
+We have
+\begin{equation}
+\begin{aligned}
+\mathbf A\mathbf B
+&=(\mathbf P\boldsymbol\Lambda\mathbf P^{-1})
+  (\mathbf P\mathbf D_\beta\mathbf P^{-1})
+  =\mathbf P\boldsymbol\Lambda\mathbf D_\beta\mathbf P^{-1},\\
+\mathbf B\mathbf A
+&=(\mathbf P\mathbf D_\beta\mathbf P^{-1})
+  (\mathbf P\boldsymbol\Lambda\mathbf P^{-1})
+  =\mathbf P\mathbf D_\beta\boldsymbol\Lambda\mathbf P^{-1}.
+\end{aligned}
+\label{C-eq:A_B_commute}
+\end{equation}
+Because $\boldsymbol\Lambda$ and $\mathbf D_\beta$ are diagonal,
+$\mathbf A\mathbf B=\mathbf B\mathbf A$.
+Using \eqref{C-eq:A_B_commute}, \eqref{C-eq:Sigma_basisfree}, and the white-noise equation
+\eqref{C-eq:Sigma_white_noise_balance} gives
+\begin{equation}
+\begin{aligned}
+\mathbf A\boldsymbol\Sigma(\mathbf A,\beta)
+ +\boldsymbol\Sigma(\mathbf A,\beta)\mathbf A^\top
+&=\eta_\beta\bigl[\mathbf A(\mathbf B\boldsymbol\Sigma_0
+  +\boldsymbol\Sigma_0\mathbf B^\top)
+  +(\mathbf B\boldsymbol\Sigma_0
+  +\boldsymbol\Sigma_0\mathbf B^\top)\mathbf A^\top\bigr]\\
+&=\eta_\beta\bigl[\mathbf A\mathbf B\boldsymbol\Sigma_0
+  +\mathbf A\boldsymbol\Sigma_0\mathbf B^\top
+  +\mathbf B\boldsymbol\Sigma_0\mathbf A^\top
+  +\boldsymbol\Sigma_0\mathbf B^\top\mathbf A^\top\bigr]\\
+&=\eta_\beta\bigl[\mathbf B(\mathbf A\boldsymbol\Sigma_0
+  +\boldsymbol\Sigma_0\mathbf A^\top)
+  +(\mathbf A\boldsymbol\Sigma_0
+  +\boldsymbol\Sigma_0\mathbf A^\top)\mathbf B^\top\bigr]\\
+&=-\eta_\beta\bigl[\mathbf B\boldsymbol\Sigma_w
+  +\boldsymbol\Sigma_w\mathbf B^\top\bigr]\\
+&=-\eta_\beta\bigl[(-\mathbf A)^{-\beta}\boldsymbol\Sigma_w
+  +\boldsymbol\Sigma_w[(-\mathbf A)^{-\beta}]^\top\bigr].
+\end{aligned}
+\label{C-eq:lyap_colored_Sw}
+\end{equation}
+Equivalently, \eqref{C-eq:lyap_colored_Sw} has continuous-time algebraic Lyapunov form
+\begin{equation}
+    \boxed{\mathbf A\boldsymbol\Sigma(\mathbf A,\beta)
+    +\boldsymbol\Sigma(\mathbf A,\beta)\mathbf A^\top
+    +\mathbf Q_\beta(\mathbf A,\boldsymbol\Sigma_w)=\mathbf 0},
+    \label{C-eq:lyap_standard_form}
+\end{equation}
+where
+\begin{equation}
+    \mathbf Q_\beta(\mathbf A,\boldsymbol\Sigma_w)
+    =\eta_\beta\bigl[(-\mathbf A)^{-\beta}\boldsymbol\Sigma_w
+    +\boldsymbol\Sigma_w[(-\mathbf A)^{-\beta}]^\top\bigr].
+    \label{C-eq:Q_beta}
+\end{equation}
+The forcing matrix $\mathbf Q_\beta$ is real symmetric but need not be
+positive semidefinite, even when $\boldsymbol\Sigma_w\succeq\mathbf 0$.
+Positive semidefiniteness of the forcing is not required for an algebraic
+Lyapunov equation.
+For example, take $\alpha=1$, $\beta=1/2$, $\boldsymbol\Sigma_w=\mathbf I$, and
+\begin{equation}
+\mathbf A=\begin{pmatrix}-1&10\\0&-2\end{pmatrix}.
+\label{C-eq:indefinite_forcing_example_A}
+\end{equation}
+This matrix is Hurwitz stable and diagonalizable. Equation~\eqref{C-eq:Q_beta} gives
+\begin{equation}
+\mathbf Q_{1/2}
+=\begin{pmatrix}\sqrt2&5(\sqrt2-1)\\5(\sqrt2-1)&1\end{pmatrix},
+\qquad \det\mathbf Q_{1/2}=51\sqrt2-75<0,
+\label{C-eq:indefinite_forcing_example_Q}
+\end{equation}
+so the forcing is indefinite. The covariance remains positive semidefinite
+because its spectral integral in \eqref{A-eq:Sigma_Sw} has a positive-semidefinite integrand.
+
+\Needspace{10\baselineskip}
+\textbf{Vectorized solution.} For a matrix $\mathbf X$, let $\vc\mathbf X$ denote column-stacking vectorization, and let $\otimes$ denote the Kronecker product. The identity
+\begin{equation}
+\vc\bigl[\mathbf U\mathbf X\mathbf V\bigr]
+=(\mathbf V^\top\otimes\mathbf U)\vc\mathbf X
+\label{C-eq:vec_product_identity}
+\end{equation}
+holds for conformable real matrices.
+For brevity, write $\boldsymbol\Sigma:=\boldsymbol\Sigma(\mathbf A,\beta)$
+throughout the rest of this appendix.
+Then the two terms containing the unknown covariance in \eqref{C-eq:lyap_colored_Sw} satisfy
+\begin{equation}
+\begin{aligned}
+\vc\bigl[\mathbf A\boldsymbol\Sigma+\boldsymbol\Sigma\mathbf A^\top\bigr]
+&=\vc\bigl[\mathbf A\boldsymbol\Sigma\bigr]
+ +\vc\bigl[\boldsymbol\Sigma\mathbf A^\top\bigr]\\
+&=(\mathbf I\otimes\mathbf A)\vc\boldsymbol\Sigma
+ +(\mathbf A\otimes\mathbf I)\vc\boldsymbol\Sigma\\
+&=\bigl(\mathbf I\otimes\mathbf A+\mathbf A\otimes\mathbf I\bigr)
+\vc\boldsymbol\Sigma.
+\end{aligned}
+\label{C-eq:vec_lyapunov_operator}
+\end{equation}
+whereas its forcing terms satisfy
+\begin{equation}
+\begin{aligned}
+\vc\bigl[\mathbf B\boldsymbol\Sigma_w+\boldsymbol\Sigma_w\mathbf B^\top\bigr]
+&=\vc\bigl[\mathbf B\boldsymbol\Sigma_w\bigr]
+ +\vc\bigl[\boldsymbol\Sigma_w\mathbf B^\top\bigr]\\
+&=(\mathbf I\otimes\mathbf B)\vc\boldsymbol\Sigma_w
+ +(\mathbf B\otimes\mathbf I)\vc\boldsymbol\Sigma_w\\
+&=\bigl(\mathbf I\otimes\mathbf B
+ +\mathbf B\otimes\mathbf I\bigr)\vc\boldsymbol\Sigma_w.
+\end{aligned}
+\label{C-eq:vec_common_forcing}
+\end{equation}
+Consequently, \eqref{C-eq:lyap_colored_Sw} is equivalent to
+\begin{equation}
+\bigl(\mathbf I\otimes\mathbf A+\mathbf A\otimes\mathbf I\bigr)\vc\boldsymbol\Sigma
+=-\eta_\beta\bigl(\mathbf I\otimes\mathbf B
++\mathbf B\otimes\mathbf I\bigr)\vc\boldsymbol\Sigma_w.
+\label{C-eq:vec_common_linear_system}
+\end{equation}
+The eigenvalues of $\mathbf I\otimes\mathbf A+\mathbf A\otimes\mathbf I$
+are $\lambda_r+\lambda_s$ for $r,s=1,\ldots,n$.
+Their real parts are strictly negative because $\mathbf A$ is Hurwitz stable,
+so the Kronecker sum is invertible. Therefore,
+\begin{equation}
+\boxed{\vc\boldsymbol\Sigma
+=-\bigl(\mathbf I\otimes\mathbf A+\mathbf A\otimes\mathbf I\bigr)^{-1}
+\left\{\eta_\beta\bigl[\mathbf I\otimes(-\mathbf A)^{-\beta}
++(-\mathbf A)^{-\beta}\otimes\mathbf I\bigr]\right\}
+\vc\boldsymbol\Sigma_w.}
+\label{C-eq:vec_common_solution}
+\end{equation}
